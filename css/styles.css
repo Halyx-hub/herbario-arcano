@@ -9,7 +9,14 @@
    6. Secciones y componentes
    7. Páginas internas (plantas, símbolos, recetas, artículos, glosario)
    8. Pie de página
-   9. Responsivo (@media)
+   9. Responsivo (@media): 980px, 860px, 768px, 560px y 480px
+   10. Ajustes de espaciado, recetas y catálogo
+
+   Maquetación:
+   - Flexbox: encabezado (.encabezado), menú (.menu ul), pie (.pie-rejilla),
+     botones (.acciones), buscador (.buscador) e índices en píldoras.
+   - Grid: tarjetas (.puertas, .especimenes, .astros), intenciones,
+     planta destacada, recetas, bitácora, glosario y catálogo (.categoria).
    ========================================================== */
 
 
@@ -1476,13 +1483,23 @@ body::after {
     background: var(--superficie);
 }
 
+/* Columnas del pie con Flexbox: la marca ocupa el doble que las demás
+   y, si no caben, las columnas bajan solas a la siguiente fila */
 .pie-rejilla {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.4fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 2rem;
     width: min(100% - 2.5rem, var(--ancho));
     margin-inline: auto;
     padding-block: 3.5rem 2.5rem;
+}
+
+.pie-rejilla > * {
+    flex: 1 1 9rem;
+}
+
+.pie-rejilla > :first-child {
+    flex: 2 1 16rem;
 }
 
 .pie .pie-marca {
@@ -1550,8 +1567,10 @@ body::after {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .pie-rejilla {
-        grid-template-columns: 1fr 1fr;
+    /* Pie en dos columnas */
+    .pie-rejilla > *,
+    .pie-rejilla > :first-child {
+        flex: 1 1 calc(50% - 1rem);
     }
 }
 
@@ -1691,6 +1710,41 @@ body::after {
     }
 }
 
+/* Tablet vertical y celular grande */
+@media (max-width: 768px) {
+    /* Buscador arriba e índice de categorías debajo */
+    .herramientas {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Tarjetas de símbolos: dos columnas fijas (Grid) */
+    .astros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .seccion-cabeza {
+        margin-bottom: 2rem;
+    }
+
+    .hero-interno .arco {
+        padding-inline: 1.25rem;
+    }
+
+    .tabla th,
+    .tabla td {
+        padding: 0.75rem;
+    }
+
+    .aviso {
+        padding: 1.25rem;
+    }
+
+    .cita blockquote p {
+        font-size: 2rem;
+    }
+}
+
 @media (max-width: 560px) {
     body {
         font-size: 1rem;
@@ -1739,8 +1793,69 @@ body::after {
         grid-template-columns: 1fr;
     }
 
-    .pie-rejilla {
+    /* Pie en una sola columna */
+    .pie-rejilla > *,
+    .pie-rejilla > :first-child {
+        flex-basis: 100%;
+    }
+}
+
+/* Celular pequeño */
+@media (max-width: 480px) {
+    h2 {
+        font-size: 1.85rem;
+    }
+
+    /* Solo la portada de Inicio; las páginas internas ya tienen su tamaño */
+    .hero:not(.hero-interno) h1 {
+        font-size: 2.9rem;
+    }
+
+    .hero h1 span {
+        padding-left: 0.5em;
+    }
+
+    .fases {
+        letter-spacing: 0.4em;
+        padding-left: 0.4em;
+    }
+
+    /* Botones apilados y a todo lo ancho (Flexbox en columna) */
+    .acciones {
+        flex-direction: column;
+    }
+
+    .boton,
+    .boton-linea {
+        text-align: center;
+    }
+
+    /* Tarjetas de símbolos en una columna (Grid) */
+    .astros {
         grid-template-columns: 1fr;
+    }
+
+    .tema-boton {
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    .menu a {
+        font-size: 1.35rem;
+    }
+
+    .abecedario a {
+        width: 2.4rem;
+        height: 2.4rem;
+        font-size: 1.1rem;
+    }
+
+    .letra h2 {
+        font-size: 2.5rem;
+    }
+
+    .pie-rejilla {
+        padding-block: 2.5rem 1.5rem;
     }
 }
 

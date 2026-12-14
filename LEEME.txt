@@ -1,0 +1,66 @@
+==========================================================
+HERBARIO ARCANO
+Herbolaria mágica y botánica oculta, con fuentes y precauciones
+==========================================================
+
+Materia: Programación en Ambiente Web (PAW) - UVM, 6.º semestre
+Equipo: MAZAPANES
+
+
+INTEGRANTES
+-----------
+1. Hannah Jailyne Torres Tlacuilo
+2. Allison Erin Cabildo Salazar
+3. Natalia Barroso Gutierrez
+4. María Fernanda López Herrera 
+
+
+ESTRUCTURA DE CARPETAS
+----------------------
+herbario-arcano/
+|-- index.html            Página de inicio
+|-- LEEME.txt             Este archivo
+|-- .gitignore            Archivos que no se suben al repositorio
+|
+|-- css/
+|   `-- styles.css        Hoja de estilos única para todo el sitio
+|
+|-- pages/
+|   |-- plantas.html      Catálogo de plantas por intención
+|   |-- simbolos.html     Símbolos planetarios, elementales y alquímicos
+|   |-- recetas.html      Recetas herbales paso a paso
+|   |-- articulos.html    Artículos con fuentes
+|   `-- glosario.html     Glosario de términos (A-Z)
+|
+|-- img/                  Fotografías, logo y favicon
+|   |-- logo.png, favicon.png, banner.jpg
+|   |-- romero.jpg, ruda.jpg, salvia-blanca.jpg, pirul.jpg,
+|   |   lavanda.jpg, manzanilla.jpg
+|   |-- infusion-manzanilla.jpg, infusion-menta.jpg, infusion-canela.jpg
+|   `-- articulo-toxicas.jpg, articulo-alquimia.jpg,
+|       articulo-principiantes.jpg
+|
+`-- js/
+    `-- LEEME.txt         Carpeta reservada para la Etapa 5 (JavaScript)
+
+
+CÓMO ABRIRLO
+------------
+1. Descarga o clona la carpeta completa "herbario-arcano"
+   (sin mover archivos: las rutas son relativas).
+2. Abre "index.html" con doble clic en cualquier navegador
+   actualizado (Chrome, Edge, Firefox o Safari).
+3. Opcional: en Visual Studio Code, con la extensión Live Server,
+   clic derecho sobre index.html > "Open with Live Server".
+
+No necesita instalar nada ni conexión a internet, salvo para
+cargar las fuentes tipográficas de Google Fonts.
+
+
+NOTAS
+-----
+- Sitio hecho solo con HTML y CSS. El menú del celular, el modo
+  claro/oscuro y las preguntas frecuentes funcionan sin JavaScript.
+- Diseño responsivo con @media en 980px, 860px, 768px, 560px y 480px.
+- Flexbox: encabezado, menú y pie de página.
+- Grid: tarjetas (secciones, plantas, símbolos) y catálogo.
