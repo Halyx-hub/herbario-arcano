@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título y descripción únicos por página -->
+    <title>Recetas herbales e infusiones paso a paso | Herbario Arcano</title>
+    <meta name="description" content="Infusiones de manzanilla y lavanda, menta y romero, y canela con naranja: ingredientes, pasos y precauciones de cada receta herbal.">
+
+    <!-- Color de la barra del navegador en celular, según el modo -->
+    <meta name="theme-color" content="#ede7d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1510" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+
+    <!-- Fuentes: Fraunces (títulos) e Instrument Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <!-- Atajo de teclado para saltar el menú (accesibilidad) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <!-- ENCABEZADO: logo, menú y botón de modo claro/oscuro. Igual en todas las páginas -->
+    <!-- Casillas del menú (celular) y del modo claro/oscuro. Van fuera del
+         encabezado y fijas en pantalla para que, al tocarlas, la página no se
+         desplace. Sus botones visibles son los <label> del encabezado. -->
+    <input type="checkbox" id="menu" class="menu-input" aria-label="Mostrar u ocultar el menú">
+    <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y modo oscuro">
+    <!-- Recuerda el modo elegido. Va aquí, justo después de #tema, para aplicarlo antes de pintar la página -->
+    <script src="../js/tema.js"></script>
+
+    <header class="encabezado">
+        <a href="../index.html" class="logo">
+            <img src="../img/logo.png" alt="" width="42" height="42">
+            <span>Herbario Arcano</span>
+        </a>
+
+        <!-- Menú hamburguesa en celular: este label activa la casilla #menu -->
+        <label for="menu" class="menu-boton" aria-hidden="true"><span class="menu-icono"></span>Menú</label>
+
+        <nav class="menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="plantas.html">Plantas</a></li>
+                <li><a href="simbolos.html">Símbolos</a></li>
+                <li><a href="recetas.html" aria-current="page">Recetas</a></li>
+                <li><a href="articulos.html">Artículos</a></li>
+            </ul>
+        </nav>
+
+        <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
+        <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
+    </header>
+
+    <main id="contenido">
+
+        <!-- HERO interno: título de la página dentro del arco -->
+        <section class="hero hero-interno">
+            <div class="arco">
+                <p class="fases" aria-hidden="true">▽ ✦ ▽</p>
+                <h1>Recetas herbales</h1>
+                <p class="hero-texto">Infusiones sencillas, paso a paso, con la precaución de cada una a la vista.</p>
+            </div>
+        </section>
+
+        <!-- ÍNDICE de recetas -->
+        <nav class="seccion seccion-compacta indice" aria-label="Recetas de esta página">
+            <ul>
+                <li><a href="#manzanilla-lavanda">Manzanilla y lavanda</a></li>
+                <li><a href="#menta-romero">Menta y romero</a></li>
+                <li><a href="#canela-naranja">Canela y cáscara de naranja</a></li>
+            </ul>
+        </nav>
+
+        <!-- RECETAS: cada una es un ARTICLE independiente -->
+        <section class="seccion" aria-label="Infusiones">
+            <article class="receta" id="manzanilla-lavanda">
+                <img src="../img/infusion-manzanilla.jpg" alt="Taza de infusión de manzanilla junto a flores secas de lavanda" width="800" height="1000" loading="lazy">
+                <div>
+                    <h2>Infusión de manzanilla y lavanda</h2>
+                    <ul class="receta-datos">
+                        <li>Tiempo: <time datetime="PT10M">10 minutos</time></li>
+                        <li>Rinde: 1 taza</li>
+                        <li>Intención: Calma</li>
+                    </ul>
+                    <p>Para cerrar el día. La manzanilla aporta calma y la lavanda un aroma floral suave.</p>
+
+                    <h3>Ingredientes</h3>
+                    <!-- UL: los ingredientes no tienen orden -->
+                    <ul>
+                        <li>1 cucharada de flores secas de manzanilla</li>
+                        <li>1 pizca de flores secas de lavanda culinaria</li>
+                        <li>250 ml de agua</li>
+                    </ul>
+
+                    <h3>Preparación</h3>
+                    <!-- OL: los pasos sí van en orden -->
+                    <ol class="pasos">
+                        <li>Calienta el agua hasta que esté a punto de hervir y apágala.</li>
+                        <li>Agrega las flores y tapa la taza para que no se escape el aroma.</li>
+                        <li>Deja reposar 5 minutos y cuela.</li>
+                    </ol>
+
+                    <p class="precaucion"><strong>Precaución:</strong> no se recomienda durante el embarazo ni si tienes alergia a la familia de las margaritas.</p>
+                </div>
+            </article>
+            <article class="receta" id="menta-romero">
+                <img src="../img/infusion-menta.jpg" alt="Vaso de vidrio con infusión verde clara, hojas de menta y una rama de romero" width="800" height="1000" loading="lazy">
+                <div>
+                    <h2>Infusión de menta y romero</h2>
+                    <ul class="receta-datos">
+                        <li>Tiempo: <time datetime="PT8M">8 minutos</time></li>
+                        <li>Rinde: 1 taza</li>
+                        <li>Intención: Claridad</li>
+                    </ul>
+                    <p>Refrescante y aromática, para una tarde de estudio. La menta despeja y el romero da claridad.</p>
+
+                    <h3>Ingredientes</h3>
+                    <!-- UL: los ingredientes no tienen orden -->
+                    <ul>
+                        <li>5 hojas de menta fresca</li>
+                        <li>1 rama pequeña de romero</li>
+                        <li>250 ml de agua</li>
+                    </ul>
+
+                    <h3>Preparación</h3>
+                    <!-- OL: los pasos sí van en orden -->
+                    <ol class="pasos">
+                        <li>Lava bien las hojas y la rama.</li>
+                        <li>Colócalas en la taza y vierte el agua caliente.</li>
+                        <li>Deja reposar 3 minutos y retira las hierbas.</li>
+                    </ol>
+
+                    <p class="precaucion"><strong>Precaución:</strong> evita la menta si tienes reflujo. El romero en dosis altas no se recomienda en el embarazo.</p>
+                </div>
+            </article>
+            <article class="receta" id="canela-naranja">
+                <img src="../img/infusion-canela.jpg" alt="Taza humeante con rajas de canela y tiras de cáscara de naranja" width="800" height="1000" loading="lazy">
+                <div>
+                    <h2>Infusión de canela y cáscara de naranja</h2>
+                    <ul class="receta-datos">
+                        <li>Tiempo: <time datetime="PT15M">15 minutos</time></li>
+                        <li>Rinde: 1 taza</li>
+                        <li>Intención: Energía</li>
+                    </ul>
+                    <p>Cálida y dulce, perfecta para las noches frías. La canela es una planta de fuego en la tradición herbolaria.</p>
+
+                    <h3>Ingredientes</h3>
+                    <!-- UL: los ingredientes no tienen orden -->
+                    <ul>
+                        <li>1 raja de canela</li>
+                        <li>La cáscara de media naranja, sin la parte blanca</li>
+                        <li>300 ml de agua</li>
+                    </ul>
+
+                    <h3>Preparación</h3>
+                    <!-- OL: los pasos sí van en orden -->
+                    <ol class="pasos">
+                        <li>Pon el agua con la canela en una olla y deja que hierva 5 minutos.</li>
+                        <li>Apaga el fuego y agrega la cáscara de naranja.</li>
+                        <li>Tapa, deja reposar 5 minutos y cuela.</li>
+                    </ol>
+
+                    <p class="precaucion"><strong>Precaución:</strong> tómala con moderación si usas anticoagulantes o tienes problemas de hígado.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- AVISO general antes de preparar -->
+        <aside class="seccion" aria-labelledby="titulo-aviso">
+            <div class="aviso">
+                <span class="glifo" aria-hidden="true">⚠︎</span>
+                <div>
+                    <h2 id="titulo-aviso">Antes de preparar cualquier receta</h2>
+                    <p>Consulta a un profesional de la salud si tomas medicamentos, estás embarazada o en lactancia. Usa solo plantas identificadas y compradas en un lugar de confianza.</p>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: marca, mapa del sitio, redes y contacto -->
+    <footer class="pie">
+        <div class="pie-rejilla">
+            <div>
+                <p class="pie-marca">Herbario Arcano</p>
+                <p>Herbolaria, símbolos y botánica oculta con fuentes verificadas y precauciones claras.</p>
+            </div>
+
+            <nav aria-label="Mapa del sitio">
+                <h2>Explora</h2>
+                <ul>
+                    <li><a href="plantas.html">Catálogo de plantas</a></li>
+                    <li><a href="simbolos.html">Símbolos</a></li>
+                    <li><a href="recetas.html">Recetas herbales</a></li>
+                    <li><a href="articulos.html">Artículos verificados</a></li>
+                    <li><a href="glosario.html">Glosario</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
+                    <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <a href="mailto:hola@herbarioarcano.com">hola@herbarioarcano.com</a>
+                </address>
+            </section>
+        </div>
+
+        <div class="pie-legal">
+            <p>&copy; <time datetime="2026">2026</time> Herbario Arcano. Contenido informativo: no sustituye la consulta con un profesional de la salud.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

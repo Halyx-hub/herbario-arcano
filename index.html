@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título y descripción únicos por página -->
+    <title>Herbario Arcano | Herbolaria mágica y botánica oculta segura</title>
+    <meta name="description" content="Catálogo de plantas por intención, símbolos planetarios y alquímicos, recetas herbales y artículos verificados, siempre con precauciones de uso.">
+
+    <!-- Color de la barra del navegador en celular, según el modo -->
+    <meta name="theme-color" content="#ede7d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1510" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="img/favicon.png" type="image/png">
+
+    <!-- Fuentes: Fraunces (títulos) e Instrument Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Atajo de teclado para saltar el menú (accesibilidad) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <!-- ENCABEZADO: logo, menú y botón de modo claro/oscuro. Igual en todas las páginas -->
+    <!-- Casillas del menú (celular) y del modo claro/oscuro. Van fuera del
+         encabezado y fijas en pantalla para que, al tocarlas, la página no se
+         desplace. Sus botones visibles son los <label> del encabezado. -->
+    <input type="checkbox" id="menu" class="menu-input" aria-label="Mostrar u ocultar el menú">
+    <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y modo oscuro">
+    <!-- Recuerda el modo elegido. Va aquí, justo después de #tema, para aplicarlo antes de pintar la página -->
+    <script src="js/tema.js"></script>
+
+    <header class="encabezado">
+        <a href="index.html" class="logo">
+            <img src="img/logo.png" alt="" width="42" height="42">
+            <span>Herbario Arcano</span>
+        </a>
+
+        <!-- Menú hamburguesa en celular: este label activa la casilla #menu -->
+        <label for="menu" class="menu-boton" aria-hidden="true"><span class="menu-icono"></span>Menú</label>
+
+        <nav class="menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="index.html" aria-current="page">Inicio</a></li>
+                <li><a href="pages/plantas.html">Plantas</a></li>
+                <li><a href="pages/simbolos.html">Símbolos</a></li>
+                <li><a href="pages/recetas.html">Recetas</a></li>
+                <li><a href="pages/articulos.html">Artículos</a></li>
+            </ul>
+        </nav>
+
+        <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
+        <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
+    </header>
+
+    <main id="contenido">
+
+        <!-- HERO: foto de fondo + velo + marco en arco con el CTA principal -->
+        <section class="hero">
+            <img class="hero-foto" src="img/banner.jpg" alt="Hierbas secas, frascos de vidrio y velas sobre una mesa de madera" width="1920" height="1080" fetchpriority="high">
+            <div class="arco">
+                <p class="fases" aria-hidden="true">☽ ◐ ○ ◑ ☾</p>
+                <h1>Herbario <span>Arcano</span></h1>
+                <p class="hero-texto">Plantas, símbolos y rituales herbales explicados con claridad, fuentes y cuidado.</p>
+                <div class="acciones">
+                    <a href="pages/plantas.html" class="boton">Explora el herbario</a>
+                    <a href="pages/simbolos.html" class="boton-linea">Descubre los símbolos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUERTAS: las cuatro secciones del sitio en tarjetas con forma de arco -->
+        <section class="seccion" aria-labelledby="titulo-puertas">
+            <header class="seccion-cabeza">
+                <h2 id="titulo-puertas">Cuatro puertas al herbario</h2>
+                <p>Elige por dónde entrar. Cada sección está ordenada para que encuentres lo que buscas en pocos pasos.</p>
+            </header>
+
+            <div class="puertas">
+                <article class="puerta">
+                    <span class="glifo" aria-hidden="true">❦</span>
+                    <h3>Plantas</h3>
+                    <p>Catálogo por intención: protección, limpieza y calma, con su ficha y sus precauciones.</p>
+                    <a href="pages/plantas.html">Ver catálogo de plantas</a>
+                </article>
+
+                <article class="puerta">
+                    <span class="glifo" aria-hidden="true">☿</span>
+                    <h3>Símbolos</h3>
+                    <p>Correspondencias planetarias, elementales y alquímicas, y las plantas que se les asocian.</p>
+                    <a href="pages/simbolos.html">Ver símbolos</a>
+                </article>
+
+                <article class="puerta">
+                    <span class="glifo" aria-hidden="true">▽</span>
+                    <h3>Recetas</h3>
+                    <p>Infusiones sencillas, paso a paso, con notas de seguridad en cada preparación.</p>
+                    <a href="pages/recetas.html">Ver recetas herbales</a>
+                </article>
+
+                <article class="puerta">
+                    <span class="glifo" aria-hidden="true">☉</span>
+                    <h3>Artículos</h3>
+                    <p>Bitácora con fuentes verificadas y un glosario para quien apenas empieza.</p>
+                    <a href="pages/articulos.html">Leer artículos</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- INTENCIONES: acceso directo a las tres categorías del catálogo -->
+        <section class="intenciones" aria-labelledby="titulo-intenciones">
+            <div class="seccion">
+                <header class="seccion-cabeza">
+                    <h2 id="titulo-intenciones">¿Qué intención traes hoy?</h2>
+                </header>
+                <ul class="intenciones-lista">
+                    <li>
+                        <a href="pages/plantas.html#proteccion">
+                            <strong>Protección</strong>
+                            <span>Romero y ruda para resguardar tu espacio.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/plantas.html#limpieza">
+                            <strong>Limpieza</strong>
+                            <span>Salvia blanca y pirul para renovar el ambiente.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/plantas.html#calma">
+                            <strong>Calma</strong>
+                            <span>Lavanda y manzanilla para bajar el ritmo.</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PLANTA DESTACADA: figure con foto en arco + ficha corta -->
+        <section class="seccion destacada" aria-labelledby="titulo-destacada">
+            <figure>
+                <img src="img/romero.jpg" alt="Ramas de romero fresco con pequeñas flores lilas" width="800" height="1000" loading="lazy">
+                <figcaption>Romero (<em lang="la">Salvia rosmarinus</em>)</figcaption>
+            </figure>
+            <div>
+                <h2 id="titulo-destacada">Romero, la planta del sol</h2>
+                <p>En la tradición herbolaria europea, el romero se quemaba para purificar habitaciones y se colgaba en las puertas como protección. Hoy es una de las plantas más fáciles de cultivar en casa.</p>
+                <dl class="atributos">
+                    <dt>Planeta</dt>
+                    <dd>Sol</dd>
+                    <dt>Elemento</dt>
+                    <dd>Fuego</dd>
+                    <dt>Intención</dt>
+                    <dd>Protección y claridad mental</dd>
+                </dl>
+                <p class="precaucion"><strong>Precaución:</strong> en dosis altas no se recomienda durante el embarazo.</p>
+                <a href="pages/plantas.html#proteccion" class="boton-linea">Ver plantas de protección</a>
+            </div>
+        </section>
+
+        <hr class="ornamento">
+
+        <!-- BITÁCORA: los artículos más recientes -->
+        <section class="seccion" aria-labelledby="titulo-bitacora">
+            <header class="seccion-cabeza">
+                <h2 id="titulo-bitacora">De la bitácora</h2>
+                <p>Lecturas cortas, revisadas y con fuentes al final.</p>
+            </header>
+            <ul class="bitacora-lista">
+                <li>
+                    <time datetime="2026-12-01">1 de diciembre de 2026</time>
+                    <div>
+                        <h3><a href="pages/articulos.html#plantas-toxicas">Plantas tóxicas que parecen inofensivas</a></h3>
+                        <p>Adelfa, dedalera y toloache: bonitas en el jardín, peligrosas en la taza.</p>
+                    </div>
+                </li>
+                <li>
+                    <time datetime="2026-11-20">20 de noviembre de 2026</time>
+                    <div>
+                        <h3><a href="pages/articulos.html#simbolos-alquimicos">Historia de los símbolos alquímicos</a></h3>
+                        <p>Sal, azufre y mercurio: los tres principios con los que los alquimistas explicaban la materia.</p>
+                    </div>
+                </li>
+                <li>
+                    <time datetime="2026-11-05">5 de noviembre de 2026</time>
+                    <div>
+                        <h3><a href="pages/articulos.html#leer-una-ficha">Cómo leer una ficha de planta</a></h3>
+                        <p>Guía para principiantes: qué significa cada dato y por qué la precaución va primero.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- FAQ: details + summary se abren y cierran sin JavaScript -->
+        <section class="seccion faq" aria-labelledby="titulo-faq">
+            <header class="seccion-cabeza">
+                <h2 id="titulo-faq">Preguntas frecuentes</h2>
+            </header>
+
+            <details>
+                <summary>¿Las recetas sustituyen un tratamiento médico?</summary>
+                <p>No. Son contenidos informativos. Si tienes una condición de salud, estás embarazada o tomas medicamentos, consulta a un profesional antes de usar cualquier planta.</p>
+            </details>
+
+            <details>
+                <summary>¿Cómo sé si un artículo está verificado?</summary>
+                <p>Cada artículo muestra su fecha de publicación y, al final, la lista de fuentes que consultamos.</p>
+            </details>
+
+            <details>
+                <summary>Soy principiante, ¿por dónde empiezo?</summary>
+                <p>Lee el <a href="pages/glosario.html">glosario</a> y la guía <a href="pages/articulos.html#leer-una-ficha">Cómo leer una ficha de planta</a>. Después explora las plantas de calma, que son las más sencillas.</p>
+            </details>
+        </section>
+
+        <!-- AVISO de seguridad: información complementaria (aside) -->
+        <aside class="seccion" aria-labelledby="titulo-aviso">
+            <div class="aviso">
+                <span class="glifo" aria-hidden="true">⚠︎</span>
+                <div>
+                    <h2 id="titulo-aviso">Seguridad botánica</h2>
+                    <p><strong>Algunas plantas son tóxicas.</strong> Identifica siempre la especie por su nombre científico y lee la precaución de su ficha antes de usarla.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- REDES: invitación a seguir el herbario -->
+        <section class="redes-cta" aria-labelledby="titulo-redes">
+            <div class="seccion">
+                <h2 id="titulo-redes">Lleva el herbario contigo</h2>
+                <p>Cada semana compartimos una planta, su símbolo y una receta en nuestras redes. Búscanos como @herbarioarcano.</p>
+                <div class="acciones">
+                    <a href="https://www.instagram.com/herbarioarcano" class="boton" rel="noopener">Seguir en Instagram</a>
+                    <a href="https://www.tiktok.com/@herbarioarcano" class="boton-linea" rel="noopener">Ver en TikTok</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: marca, mapa del sitio, redes y contacto -->
+    <footer class="pie">
+        <div class="pie-rejilla">
+            <div>
+                <p class="pie-marca">Herbario Arcano</p>
+                <p>Herbolaria, símbolos y botánica oculta con fuentes verificadas y precauciones claras.</p>
+            </div>
+
+            <nav aria-label="Mapa del sitio">
+                <h2>Explora</h2>
+                <ul>
+                    <li><a href="pages/plantas.html">Catálogo de plantas</a></li>
+                    <li><a href="pages/simbolos.html">Símbolos</a></li>
+                    <li><a href="pages/recetas.html">Recetas herbales</a></li>
+                    <li><a href="pages/articulos.html">Artículos verificados</a></li>
+                    <li><a href="pages/glosario.html">Glosario</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
+                    <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <a href="mailto:hola@herbarioarcano.com">hola@herbarioarcano.com</a>
+                </address>
+            </section>
+        </div>
+
+        <div class="pie-legal">
+            <p>&copy; <time datetime="2026">2026</time> Herbario Arcano. Contenido informativo: no sustituye la consulta con un profesional de la salud.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

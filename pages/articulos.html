@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título y descripción únicos por página -->
+    <title>Artículos verificados de herbolaria | Herbario Arcano</title>
+    <meta name="description" content="Artículos con fuentes sobre plantas tóxicas, historia de los símbolos alquímicos y cómo leer una ficha de planta. Herbolaria con criterio.">
+
+    <!-- Color de la barra del navegador en celular, según el modo -->
+    <meta name="theme-color" content="#ede7d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1510" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+
+    <!-- Fuentes: Fraunces (títulos) e Instrument Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <!-- Atajo de teclado para saltar el menú (accesibilidad) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <!-- ENCABEZADO: logo, menú y botón de modo claro/oscuro. Igual en todas las páginas -->
+    <!-- Casillas del menú (celular) y del modo claro/oscuro. Van fuera del
+         encabezado y fijas en pantalla para que, al tocarlas, la página no se
+         desplace. Sus botones visibles son los <label> del encabezado. -->
+    <input type="checkbox" id="menu" class="menu-input" aria-label="Mostrar u ocultar el menú">
+    <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y modo oscuro">
+    <!-- Recuerda el modo elegido. Va aquí, justo después de #tema, para aplicarlo antes de pintar la página -->
+    <script src="../js/tema.js"></script>
+
+    <header class="encabezado">
+        <a href="../index.html" class="logo">
+            <img src="../img/logo.png" alt="" width="42" height="42">
+            <span>Herbario Arcano</span>
+        </a>
+
+        <!-- Menú hamburguesa en celular: este label activa la casilla #menu -->
+        <label for="menu" class="menu-boton" aria-hidden="true"><span class="menu-icono"></span>Menú</label>
+
+        <nav class="menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="plantas.html">Plantas</a></li>
+                <li><a href="simbolos.html">Símbolos</a></li>
+                <li><a href="recetas.html">Recetas</a></li>
+                <li><a href="articulos.html" aria-current="page">Artículos</a></li>
+            </ul>
+        </nav>
+
+        <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
+        <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
+    </header>
+
+    <main id="contenido">
+
+        <!-- HERO interno: título de la página dentro del arco -->
+        <section class="hero hero-interno">
+            <div class="arco">
+                <p class="fases" aria-hidden="true">☉ ✦ ☉</p>
+                <h1>Artículos verificados</h1>
+                <p class="hero-texto">Una bitácora de lecturas cortas, revisadas y con sus fuentes al final.</p>
+            </div>
+        </section>
+
+        <!-- TABLA DE CONTENIDO: enlaces a cada artículo de la página -->
+        <nav class="seccion seccion-compacta contenido-articulos" aria-label="Artículos de la bitácora">
+            <ol>
+                <li><a href="#plantas-toxicas">Plantas tóxicas que parecen inofensivas</a></li>
+                <li><a href="#simbolos-alquimicos">Historia de los símbolos alquímicos</a></li>
+                <li><a href="#leer-una-ficha">Cómo leer una ficha de planta</a></li>
+            </ol>
+        </nav>
+
+        <!-- ARTÍCULO 1: header, figure, contenido y footer con fuentes -->
+        <article class="seccion articulo" id="plantas-toxicas">
+            <header class="articulo-cabeza">
+                <h2>Plantas tóxicas que parecen inofensivas</h2>
+                <p class="articulo-meta">Publicado el <time datetime="2026-12-01">1 de diciembre de 2026</time> por el equipo de Herbario Arcano</p>
+            </header>
+            <figure>
+                <img src="../img/articulo-toxicas.jpg" alt="Flores moradas de dedalera en forma de campana" width="1200" height="675" loading="lazy">
+                <figcaption>La dedalera es hermosa y también una de las plantas más peligrosas del jardín.</figcaption>
+            </figure>
+            <p>Muchas plantas ornamentales que vemos en parques y casas contienen sustancias que pueden causar intoxicaciones graves. Que una planta aparezca en libros de magia o en remedios antiguos no significa que sea segura para tomar.</p>
+            <h3>Tres plantas para reconocer</h3>
+            <ul>
+                <li><strong>Adelfa o laurel rosa</strong> (<em lang="la">Nerium oleander</em>): muy común en camellones de México. Todas sus partes son tóxicas para el corazón.</li>
+                <li><strong>Dedalera</strong> (<em lang="la">Digitalis purpurea</em>): de ella se obtuvo un medicamento para el corazón, pero la planta sin control puede ser mortal.</li>
+                <li><strong>Toloache</strong> (<em lang="la">Datura</em>): famosa en el folclor de amarres, causa alucinaciones peligrosas e intoxicaciones graves.</li>
+            </ul>
+            <p>La regla es sencilla: si no conoces el nombre científico de una planta y su precaución, no la ingieras ni la quemes.</p>
+            <footer class="fuentes">
+                <h3>Fuentes</h3>
+                <ul>
+                    <li>Nelson, L. S., Shih, R. D. y Balick, M. J. (2007). <cite>Handbook of Poisonous and Injurious Plants</cite> (2.ª ed.). Springer.</li>
+                </ul>
+            </footer>
+        </article>
+
+        <hr class="ornamento">
+
+        <!-- ARTÍCULO 2 -->
+        <article class="seccion articulo" id="simbolos-alquimicos">
+            <header class="articulo-cabeza">
+                <h2>Historia de los símbolos alquímicos</h2>
+                <p class="articulo-meta">Publicado el <time datetime="2026-11-20">20 de noviembre de 2026</time> por el equipo de Herbario Arcano</p>
+            </header>
+            <figure>
+                <img src="../img/articulo-alquimia.jpg" alt="Página de un libro antiguo con símbolos alquímicos dibujados a tinta" width="1200" height="675" loading="lazy">
+                <figcaption>Los alquimistas escribían con símbolos para ahorrar espacio y guardar secretos.</figcaption>
+            </figure>
+            <p>Los alquimistas medievales usaban los mismos símbolos para los planetas y los metales: el Sol era el oro, la Luna la plata, Venus el cobre y Marte el hierro. Así, una receta de laboratorio podía leerse también como un mapa del cielo.</p>
+            <h3>La tria prima de Paracelso</h3>
+            <p>En el siglo XVI, el médico suizo Paracelso propuso que todo estaba hecho de tres principios: sal, azufre y mercurio. No hablaba de las sustancias químicas que conocemos hoy, sino de tres cualidades: el cuerpo, el alma y el espíritu de cada cosa.</p>
+            <p>En la herbolaria alquímica, estas ideas se aplicaban a las plantas: sus cenizas eran la sal, su aceite el azufre y lo que se destilaba el mercurio. Puedes ver los tres símbolos en la página de <a href="simbolos.html#alquimicos">símbolos alquímicos</a>.</p>
+            <footer class="fuentes">
+                <h3>Fuentes</h3>
+                <ul>
+                    <li>Roob, A. (1997). <cite>El Museo Hermético: alquimia y mística</cite>. Taschen.</li>
+                </ul>
+            </footer>
+        </article>
+
+        <hr class="ornamento">
+
+        <!-- ARTÍCULO 3 -->
+        <article class="seccion articulo" id="leer-una-ficha">
+            <header class="articulo-cabeza">
+                <h2>Cómo leer una ficha de planta</h2>
+                <p class="articulo-meta">Publicado el <time datetime="2026-11-05">5 de noviembre de 2026</time> por el equipo de Herbario Arcano</p>
+            </header>
+            <figure>
+                <img src="../img/articulo-principiantes.jpg" alt="Cuaderno abierto con una hoja prensada y anotaciones a mano" width="1200" height="675" loading="lazy">
+                <figcaption>Cada ficha del catálogo sigue el mismo orden, como la hoja de un herbario.</figcaption>
+            </figure>
+            <p>Si estás empezando, las fichas del <a href="plantas.html">catálogo de plantas</a> pueden parecer llenas de datos. Todas siguen el mismo orden:</p>
+            <ul>
+                <li><strong>Nombre común y nombre científico:</strong> el científico, en cursiva, es el que evita confusiones entre plantas parecidas.</li>
+                <li><strong>Uso tradicional:</strong> cómo se ha usado la planta en la herbolaria mágica.</li>
+                <li><strong>Planeta y elemento:</strong> sus correspondencias. Si no las conoces, búscalas en <a href="simbolos.html">Símbolos</a>.</li>
+                <li><strong>Precaución:</strong> el dato más importante. Léelo siempre antes de usar la planta.</li>
+            </ul>
+            <footer class="fuentes">
+                <h3>Fuentes</h3>
+                <ul>
+                    <li>Cunningham, S. (1985). <cite>Cunningham's Encyclopedia of Magical Herbs</cite>. Llewellyn.</li>
+                </ul>
+            </footer>
+        </article>
+
+        <!-- CITA: blockquote con su autor -->
+        <section class="seccion cita" aria-label="Cita">
+            <blockquote>
+                <p>«La dosis hace al veneno».</p>
+                <footer>Paracelso, siglo XVI</footer>
+            </blockquote>
+        </section>
+
+        <!-- ENLACE al glosario (en el mapa del sitio vive dentro de Artículos) -->
+        <aside class="seccion" aria-labelledby="titulo-glosario">
+            <div class="enlace-cruzado">
+                <h2 id="titulo-glosario">Glosario</h2>
+                <p>¿Encontraste una palabra que no conoces? Búscala en el <a href="glosario.html">glosario de términos</a>.</p>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: marca, mapa del sitio, redes y contacto -->
+    <footer class="pie">
+        <div class="pie-rejilla">
+            <div>
+                <p class="pie-marca">Herbario Arcano</p>
+                <p>Herbolaria, símbolos y botánica oculta con fuentes verificadas y precauciones claras.</p>
+            </div>
+
+            <nav aria-label="Mapa del sitio">
+                <h2>Explora</h2>
+                <ul>
+                    <li><a href="plantas.html">Catálogo de plantas</a></li>
+                    <li><a href="simbolos.html">Símbolos</a></li>
+                    <li><a href="recetas.html">Recetas herbales</a></li>
+                    <li><a href="articulos.html">Artículos verificados</a></li>
+                    <li><a href="glosario.html">Glosario</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
+                    <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <a href="mailto:hola@herbarioarcano.com">hola@herbarioarcano.com</a>
+                </address>
+            </section>
+        </div>
+
+        <div class="pie-legal">
+            <p>&copy; <time datetime="2026">2026</time> Herbario Arcano. Contenido informativo: no sustituye la consulta con un profesional de la salud.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

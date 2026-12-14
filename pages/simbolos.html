@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título y descripción únicos por página -->
+    <title>Símbolos planetarios, elementales y alquímicos | Herbario Arcano</title>
+    <meta name="description" content="Qué significan los símbolos de los siete planetas clásicos, los cuatro elementos y la tria prima alquímica, y qué plantas se asocian con cada uno.">
+
+    <!-- Color de la barra del navegador en celular, según el modo -->
+    <meta name="theme-color" content="#ede7d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1510" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+
+    <!-- Fuentes: Fraunces (títulos) e Instrument Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <!-- Buscador: filtra los símbolos mientras escribes -->
+    <script src="../js/buscador.js" defer></script>
+</head>
+<body>
+
+    <!-- Atajo de teclado para saltar el menú (accesibilidad) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <!-- ENCABEZADO: logo, menú y botón de modo claro/oscuro. Igual en todas las páginas -->
+    <!-- Casillas del menú (celular) y del modo claro/oscuro. Van fuera del
+         encabezado y fijas en pantalla para que, al tocarlas, la página no se
+         desplace. Sus botones visibles son los <label> del encabezado. -->
+    <input type="checkbox" id="menu" class="menu-input" aria-label="Mostrar u ocultar el menú">
+    <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y modo oscuro">
+    <!-- Recuerda el modo elegido. Va aquí, justo después de #tema, para aplicarlo antes de pintar la página -->
+    <script src="../js/tema.js"></script>
+
+    <header class="encabezado">
+        <a href="../index.html" class="logo">
+            <img src="../img/logo.png" alt="" width="42" height="42">
+            <span>Herbario Arcano</span>
+        </a>
+
+        <!-- Menú hamburguesa en celular: este label activa la casilla #menu -->
+        <label for="menu" class="menu-boton" aria-hidden="true"><span class="menu-icono"></span>Menú</label>
+
+        <nav class="menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="plantas.html">Plantas</a></li>
+                <li><a href="simbolos.html" aria-current="page">Símbolos</a></li>
+                <li><a href="recetas.html">Recetas</a></li>
+                <li><a href="articulos.html">Artículos</a></li>
+            </ul>
+        </nav>
+
+        <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
+        <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
+    </header>
+
+    <main id="contenido">
+
+        <!-- HERO interno: título de la página dentro del arco -->
+        <section class="hero hero-interno">
+            <div class="arco">
+                <p class="fases" aria-hidden="true">☉ ☽ ☿</p>
+                <h1>Símbolos</h1>
+                <p class="hero-texto">Los planetas, los elementos y la alquimia tienen un símbolo y unas plantas aliadas. Aquí aprendes a reconocerlos.</p>
+            </div>
+        </section>
+
+        <!-- HERRAMIENTAS: buscador e índice de categorías -->
+        <section class="seccion herramientas" aria-label="Buscar símbolos">
+            <form class="buscador" action="simbolos.html" method="get" role="search"
+                  data-filtro=".astro, .tabla tbody tr" data-nombre="h3, th" data-singular="símbolo" data-plural="símbolos">
+                <div class="campo">
+                    <label for="buscar-simbolo">Nombre del símbolo</label>
+                    <input type="search" id="buscar-simbolo" name="q" placeholder="Ej. Venus">
+                </div>
+                <button type="submit">Buscar</button>
+            </form>
+
+            <nav class="indice" aria-label="Categorías de símbolos">
+                <ul>
+                    <li><a href="#planetarios">Planetarios</a></li>
+                    <li><a href="#elementales">Elementales</a></li>
+                    <li><a href="#alquimicos">Alquímicos</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mensaje con el número de resultados del buscador -->
+            <p class="buscador-estado" role="status"></p>
+        </section>
+
+        <!-- CATEGORÍA 1: los siete planetas clásicos (Grid de tarjetas) -->
+        <section class="seccion" id="planetarios" aria-labelledby="titulo-planetarios">
+            <div class="categoria-cabeza">
+                <span class="glifo" aria-hidden="true">☉</span>
+                <h2 id="titulo-planetarios">Símbolos planetarios</h2>
+            </div>
+            <p class="categoria-intro">Los siete astros que se ven a simple vista. Desde la Antigüedad, cada uno se relaciona con un metal, un día de la semana y un grupo de plantas.</p>
+            <div class="astros">
+                <article class="astro">
+                    <span class="glifo" aria-hidden="true">☉</span>
+                    <h3>Sol</h3>
+                    <p>Vitalidad, éxito y protección. Rige el domingo.</p>
+                    <dl class="atributos">
+                        <dt>Plantas</dt>
+                        <dd>Romero, manzanilla, laurel</dd>
+                        <dt>Metal</dt>
+                        <dd>Oro</dd>
+                    </dl>
+                </article>
+                <article class="astro">
+                    <span class="glifo" aria-hidden="true">☽</span>
+                    <h3>Luna</h3>
+                    <p>Intuición, sueños y ciclos. Rige el lunes.</p>
+                    <dl class="atributos">
+                        <dt>Plantas</dt>
+                        <dd>Artemisa, jazmín</dd>
+                        <dt>Metal</dt>
+                        <dd>Plata</dd>
+                    </dl>
+                </article>
+                <article class="astro">
+                    <span class="glifo" aria-hidden="true">☿</span>
+                    <h3>Mercurio</h3>
+                    <p>Mente, palabra y estudio. Rige el miércoles.</p>
+                    <dl class="atributos">
+                        <dt>Plantas</dt>
+                        <dd>Lavanda, menta</dd>
+                        <dt>Metal</dt>
+                        <dd>Mercurio</dd>
+                    </dl>
+                </article>
+                <article class="astro">
+                    <span class="glifo" aria-hidden="true">♀</span>
+                    <h3>Venus</h3>
+                    <p>Amor, belleza y armonía. Rige el viernes.</p>
+                    <dl class="atributos">
+                        <dt>Plantas</dt>
+                        <dd>Rosa, verbena</dd>
+                        <dt>Metal</dt>
+                        <dd>Cobre</dd>
+                    </dl>
+                </article>
+                <article class="astro">
+                    <span class="glifo" aria-hidden="true">♂</span>
+                    <h3>Marte</h3>
+                    <p>Valor, fuerza y defensa. Rige el martes.</p>
+                    <dl class="atributos">
+                        <dt>Plantas</dt>
+                        <dd>Ruda, albahaca, pirul</dd>
+                        <dt>Metal</dt>
+                        <dd>Hierro</dd>
+                    </dl>
+                </article>
+                <article class="astro">
+                    <span class="glifo" aria-hidden="true">♃</span>
+                    <h3>Júpiter</h3>
+                    <p>Abundancia, expansión y suerte. Rige el jueves.</p>
+                    <dl class="atributos">
+                        <dt>Plantas</dt>
+                        <dd>Salvia, anís estrella</dd>
+                        <dt>Metal</dt>
+                        <dd>Estaño</dd>
+                    </dl>
+                </article>
+                <article class="astro">
+                    <span class="glifo" aria-hidden="true">♄</span>
+                    <h3>Saturno</h3>
+                    <p>Límites, tiempo y cierre de ciclos. Rige el sábado.</p>
+                    <dl class="atributos">
+                        <dt>Plantas</dt>
+                        <dd>Ciprés, pachulí</dd>
+                        <dt>Metal</dt>
+                        <dd>Plomo</dd>
+                    </dl>
+                </article>
+            </div>
+        </section>
+
+        <hr class="ornamento">
+
+        <!-- CATEGORÍA 2: los cuatro elementos (TABLE porque son datos comparables) -->
+        <section class="seccion" id="elementales" aria-labelledby="titulo-elementales">
+            <div class="categoria-cabeza">
+                <span class="glifo" aria-hidden="true">△</span>
+                <h2 id="titulo-elementales">Símbolos elementales</h2>
+            </div>
+            <p class="categoria-intro">Los triángulos de los cuatro elementos vienen de la alquimia. Los que apuntan hacia arriba suben (fuego y aire); los que apuntan hacia abajo bajan (agua y tierra).</p>
+            <div class="tabla-envoltura">
+                <table class="tabla">
+                    <caption>Los cuatro elementos, su símbolo y sus plantas asociadas.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Elemento</th>
+                            <th scope="col">Símbolo</th>
+                            <th scope="col">Significado</th>
+                            <th scope="col">Plantas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Fuego</th>
+                            <td><span class="con-simbolo"><svg class="simbolo-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 42 38H6Z"/></svg>Triángulo hacia arriba</span></td>
+                            <td>Voluntad, valor, transformación</td>
+                            <td>Romero, ruda, canela</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Agua</th>
+                            <td><span class="con-simbolo"><svg class="simbolo-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36L24 42Z"/></svg>Triángulo hacia abajo</span></td>
+                            <td>Emociones, intuición, sueños</td>
+                            <td>Manzanilla, rosa</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Aire</th>
+                            <td><span class="con-simbolo"><svg class="simbolo-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 42 38H6Z"/><path d="M11 26h26"/></svg>Triángulo hacia arriba con una línea</span></td>
+                            <td>Mente, comunicación, claridad</td>
+                            <td>Lavanda, salvia</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tierra</th>
+                            <td><span class="con-simbolo"><svg class="simbolo-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36L24 42Z"/><path d="M11 22h26"/></svg>Triángulo hacia abajo con una línea</span></td>
+                            <td>Cuerpo, estabilidad, abundancia</td>
+                            <td>Pachulí, ciprés</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr class="ornamento">
+
+        <!-- CATEGORÍA 3: la tria prima alquímica -->
+        <section class="seccion" id="alquimicos" aria-labelledby="titulo-alquimicos">
+            <div class="categoria-cabeza">
+                <svg class="simbolo-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 38 26H10Z"/><path d="M24 26v18M16 36h16"/></svg>
+                <h2 id="titulo-alquimicos">Símbolos alquímicos</h2>
+            </div>
+            <p class="categoria-intro">Paracelso propuso que toda la materia, incluidas las plantas, se forma de tres principios: la tria prima.</p>
+            <div class="astros">
+                <article class="astro">
+                    <svg class="simbolo-svg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M8 24h32"/></svg>
+                    <h3>Sal</h3>
+                    <p>El cuerpo: lo que queda y da forma. En una planta, son sus cenizas y minerales.</p>
+                </article>
+                <article class="astro">
+                    <svg class="simbolo-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 38 26H10Z"/><path d="M24 26v18M16 36h16"/></svg>
+                    <h3>Azufre</h3>
+                    <p>El alma: lo que arde y da carácter. En una planta, es su aceite y su aroma.</p>
+                </article>
+                <article class="astro">
+                    <span class="glifo" aria-hidden="true">☿</span>
+                    <h3>Mercurio</h3>
+                    <p>El espíritu: lo que se mueve y une. En una planta, es lo que se libera al destilarla.</p>
+                </article>
+            </div>
+        </section>
+
+        <aside class="seccion" aria-labelledby="titulo-glosario">
+            <div class="enlace-cruzado">
+                <h2 id="titulo-glosario">¿No conoces un término?</h2>
+                <p>Consulta el <a href="glosario.html">glosario de Herbario Arcano</a> o lee la <a href="articulos.html#simbolos-alquimicos">historia de los símbolos alquímicos</a>.</p>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: marca, mapa del sitio, redes y contacto -->
+    <footer class="pie">
+        <div class="pie-rejilla">
+            <div>
+                <p class="pie-marca">Herbario Arcano</p>
+                <p>Herbolaria, símbolos y botánica oculta con fuentes verificadas y precauciones claras.</p>
+            </div>
+
+            <nav aria-label="Mapa del sitio">
+                <h2>Explora</h2>
+                <ul>
+                    <li><a href="plantas.html">Catálogo de plantas</a></li>
+                    <li><a href="simbolos.html">Símbolos</a></li>
+                    <li><a href="recetas.html">Recetas herbales</a></li>
+                    <li><a href="articulos.html">Artículos verificados</a></li>
+                    <li><a href="glosario.html">Glosario</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
+                    <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <a href="mailto:hola@herbarioarcano.com">hola@herbarioarcano.com</a>
+                </address>
+            </section>
+        </div>
+
+        <div class="pie-legal">
+            <p>&copy; <time datetime="2026">2026</time> Herbario Arcano. Contenido informativo: no sustituye la consulta con un profesional de la salud.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

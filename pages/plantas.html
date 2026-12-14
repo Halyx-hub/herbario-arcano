@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título y descripción únicos por página -->
+    <title>Plantas de protección, limpieza y calma | Herbario Arcano</title>
+    <meta name="description" content="Plantas mágicas por intención: romero y ruda para protección, salvia y pirul para limpieza, lavanda y manzanilla para calma. Con precauciones.">
+
+    <!-- Color de la barra del navegador en celular, según el modo -->
+    <meta name="theme-color" content="#ede7d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1510" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+
+    <!-- Fuentes: Fraunces (títulos) e Instrument Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <!-- Buscador: filtra las fichas mientras escribes -->
+    <script src="../js/buscador.js" defer></script>
+</head>
+<body>
+
+    <!-- Atajo de teclado para saltar el menú (accesibilidad) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <!-- ENCABEZADO: logo, menú y botón de modo claro/oscuro. Igual en todas las páginas -->
+    <!-- Casillas del menú (celular) y del modo claro/oscuro. Van fuera del
+         encabezado y fijas en pantalla para que, al tocarlas, la página no se
+         desplace. Sus botones visibles son los <label> del encabezado. -->
+    <input type="checkbox" id="menu" class="menu-input" aria-label="Mostrar u ocultar el menú">
+    <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y modo oscuro">
+    <!-- Recuerda el modo elegido. Va aquí, justo después de #tema, para aplicarlo antes de pintar la página -->
+    <script src="../js/tema.js"></script>
+
+    <header class="encabezado">
+        <a href="../index.html" class="logo">
+            <img src="../img/logo.png" alt="" width="42" height="42">
+            <span>Herbario Arcano</span>
+        </a>
+
+        <!-- Menú hamburguesa en celular: este label activa la casilla #menu -->
+        <label for="menu" class="menu-boton" aria-hidden="true"><span class="menu-icono"></span>Menú</label>
+
+        <nav class="menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="plantas.html" aria-current="page">Plantas</a></li>
+                <li><a href="simbolos.html">Símbolos</a></li>
+                <li><a href="recetas.html">Recetas</a></li>
+                <li><a href="articulos.html">Artículos</a></li>
+            </ul>
+        </nav>
+
+        <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
+        <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
+    </header>
+
+    <main id="contenido">
+
+        <!-- HERO interno: título de la página dentro del arco -->
+        <section class="hero hero-interno">
+            <div class="arco">
+                <p class="fases" aria-hidden="true">❦ ✦ ❦</p>
+                <h1>Catálogo de plantas</h1>
+                <p class="hero-texto">Encuentra cada planta por su intención y conoce su uso tradicional, sus correspondencias y su precaución.</p>
+            </div>
+        </section>
+
+        <!-- HERRAMIENTAS: buscador (form) e índice de categorías (anclas) -->
+        <section class="seccion herramientas" aria-label="Buscar y filtrar plantas">
+            <form class="buscador" action="plantas.html" method="get" role="search"
+                  data-filtro=".ficha" data-nombre="h3, .cientifico" data-singular="planta" data-plural="plantas">
+                <div class="campo">
+                    <label for="buscar-planta">Nombre de la planta</label>
+                    <input type="search" id="buscar-planta" name="q" placeholder="Ej. romero">
+                </div>
+                <div class="campo">
+                    <label for="intencion">Intención</label>
+                    <select id="intencion" name="intencion">
+                        <option value="">Todas</option>
+                        <option value="proteccion">Protección</option>
+                        <option value="limpieza">Limpieza</option>
+                        <option value="calma">Calma</option>
+                    </select>
+                </div>
+                <button type="submit">Buscar</button>
+            </form>
+
+            <nav class="indice" aria-label="Categorías de plantas">
+                <ul>
+                    <li><a href="#proteccion">Protección</a></li>
+                    <li><a href="#limpieza">Limpieza</a></li>
+                    <li><a href="#calma">Calma</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mensaje con el número de resultados del buscador -->
+            <p class="buscador-estado" role="status"></p>
+        </section>
+
+        <!-- CATEGORÍA 1: Protección -->
+        <section class="seccion categoria" id="proteccion" aria-labelledby="titulo-proteccion">
+            <div class="categoria-cabeza">
+                <span class="glifo" aria-hidden="true">♂</span>
+                <h2 id="titulo-proteccion">Plantas de protección</h2>
+            </div>
+            <p class="categoria-intro">Plantas que la tradición usa para resguardar casas, puertas y personas. Suelen colgarse, sembrarse en la entrada o usarse en baños de hierbas.</p>
+            <div class="especimenes">
+                <article class="ficha">
+                    <img src="../img/romero.jpg" alt="Ramas de romero fresco con pequeñas flores lilas" width="800" height="1000" loading="lazy">
+                    <h3>Romero</h3>
+                    <p class="cientifico"><em lang="la">Salvia rosmarinus</em></p>
+                    <p>Se cuelga en la puerta o se quema seco para proteger la casa.</p>
+                    <dl class="atributos">
+                        <dt>Planeta</dt>
+                        <dd>Sol</dd>
+                        <dt>Elemento</dt>
+                        <dd>Fuego</dd>
+                    </dl>
+                    <p class="precaucion"><strong>Precaución:</strong> en dosis altas no se recomienda durante el embarazo.</p>
+                </article>
+                <article class="ficha">
+                    <img src="../img/ruda.jpg" alt="Planta de ruda con hojas pequeñas de color verde azulado" width="800" height="1000" loading="lazy">
+                    <h3>Ruda</h3>
+                    <p class="cientifico"><em lang="la">Ruta graveolens</em></p>
+                    <p>Muy presente en las limpias mexicanas; se siembra en macetas junto a la entrada.</p>
+                    <dl class="atributos">
+                        <dt>Planeta</dt>
+                        <dd>Marte</dd>
+                        <dt>Elemento</dt>
+                        <dd>Fuego</dd>
+                    </dl>
+                    <p class="precaucion"><strong>Precaución:</strong> es tóxica si se ingiere. Su savia con luz solar puede quemar la piel: usa guantes.</p>
+                </article>
+            </div>
+        </section>
+
+        <hr class="ornamento">
+
+        <!-- CATEGORÍA 2: Limpieza -->
+        <section class="seccion categoria" id="limpieza" aria-labelledby="titulo-limpieza">
+            <div class="categoria-cabeza">
+                <span class="glifo" aria-hidden="true">♃</span>
+                <h2 id="titulo-limpieza">Plantas de limpieza</h2>
+            </div>
+            <p class="categoria-intro">Plantas asociadas a renovar la energía de un espacio. Se usan en sahumerios, en ramos para limpias o en agua de baño.</p>
+            <div class="especimenes">
+                <article class="ficha">
+                    <img src="../img/salvia-blanca.jpg" alt="Atado de salvia blanca seca atado con hilo" width="800" height="1000" loading="lazy">
+                    <h3>Salvia blanca</h3>
+                    <p class="cientifico"><em lang="la">Salvia apiana</em></p>
+                    <p>Se quema en atados para sahumar habitaciones después de una mudanza o una discusión.</p>
+                    <dl class="atributos">
+                        <dt>Planeta</dt>
+                        <dd>Júpiter</dd>
+                        <dt>Elemento</dt>
+                        <dd>Aire</dd>
+                    </dl>
+                    <p class="precaucion"><strong>Precaución:</strong> ventila el lugar: el humo irrita a personas con asma. Compra salvia cultivada, la silvestre está sobreexplotada.</p>
+                </article>
+                <article class="ficha">
+                    <img src="../img/pirul.jpg" alt="Rama de pirul con hojas delgadas y racimos de frutos rosados" width="800" height="1000" loading="lazy">
+                    <h3>Pirul</h3>
+                    <p class="cientifico"><em lang="la">Schinus molle</em></p>
+                    <p>Sus ramas se usan en las limpias tradicionales de México, pasadas por el cuerpo de la persona.</p>
+                    <dl class="atributos">
+                        <dt>Planeta</dt>
+                        <dd>Marte</dd>
+                        <dt>Elemento</dt>
+                        <dd>Fuego</dd>
+                    </dl>
+                    <p class="precaucion"><strong>Precaución:</strong> no ingieras sus frutos: pueden irritar el estómago. Su savia puede causar alergia en piel sensible.</p>
+                </article>
+            </div>
+        </section>
+
+        <hr class="ornamento">
+
+        <!-- CATEGORÍA 3: Calma -->
+        <section class="seccion categoria" id="calma" aria-labelledby="titulo-calma">
+            <div class="categoria-cabeza">
+                <span class="glifo" aria-hidden="true">☽</span>
+                <h2 id="titulo-calma">Plantas de calma</h2>
+            </div>
+            <p class="categoria-intro">Plantas relacionadas con el descanso y la tranquilidad. Son las más amables para empezar y muchas se preparan en infusión.</p>
+            <div class="especimenes">
+                <article class="ficha">
+                    <img src="../img/lavanda.jpg" alt="Flores de lavanda moradas en un campo al atardecer" width="800" height="1000" loading="lazy">
+                    <h3>Lavanda</h3>
+                    <p class="cientifico"><em lang="la">Lavandula angustifolia</em></p>
+                    <p>Se guarda en saquitos bajo la almohada o se usa en baños para relajarse.</p>
+                    <dl class="atributos">
+                        <dt>Planeta</dt>
+                        <dd>Mercurio</dd>
+                        <dt>Elemento</dt>
+                        <dd>Aire</dd>
+                    </dl>
+                    <p class="precaucion"><strong>Precaución:</strong> el aceite esencial no debe ingerirse ni aplicarse sin diluir.</p>
+                </article>
+                <article class="ficha">
+                    <img src="../img/manzanilla.jpg" alt="Flores de manzanilla blancas con centro amarillo" width="800" height="1000" loading="lazy">
+                    <h3>Manzanilla</h3>
+                    <p class="cientifico"><em lang="la">Matricaria chamomilla</em></p>
+                    <p>La infusión más conocida para cerrar el día; también se usa en baños de calma.</p>
+                    <dl class="atributos">
+                        <dt>Planeta</dt>
+                        <dd>Sol</dd>
+                        <dt>Elemento</dt>
+                        <dd>Agua</dd>
+                    </dl>
+                    <p class="precaucion"><strong>Precaución:</strong> puede causar alergia en personas sensibles a la familia de las margaritas.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ENLACE CRUZADO: lleva a la página de recetas -->
+        <aside class="seccion" aria-labelledby="titulo-preparar">
+            <div class="enlace-cruzado">
+                <h2 id="titulo-preparar">¿Quieres prepararlas?</h2>
+                <p>Revisa nuestras <a href="recetas.html">recetas herbales e infusiones</a> paso a paso.</p>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: marca, mapa del sitio, redes y contacto -->
+    <footer class="pie">
+        <div class="pie-rejilla">
+            <div>
+                <p class="pie-marca">Herbario Arcano</p>
+                <p>Herbolaria, símbolos y botánica oculta con fuentes verificadas y precauciones claras.</p>
+            </div>
+
+            <nav aria-label="Mapa del sitio">
+                <h2>Explora</h2>
+                <ul>
+                    <li><a href="plantas.html">Catálogo de plantas</a></li>
+                    <li><a href="simbolos.html">Símbolos</a></li>
+                    <li><a href="recetas.html">Recetas herbales</a></li>
+                    <li><a href="articulos.html">Artículos verificados</a></li>
+                    <li><a href="glosario.html">Glosario</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
+                    <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <a href="mailto:hola@herbarioarcano.com">hola@herbarioarcano.com</a>
+                </address>
+            </section>
+        </div>
+
+        <div class="pie-legal">
+            <p>&copy; <time datetime="2026">2026</time> Herbario Arcano. Contenido informativo: no sustituye la consulta con un profesional de la salud.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

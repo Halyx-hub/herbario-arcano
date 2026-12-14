@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título y descripción únicos por página -->
+    <title>Glosario de herbolaria y botánica oculta | Herbario Arcano</title>
+    <meta name="description" content="Qué es una infusión, una decocción, un sahumerio o la tria prima: glosario de herbolaria mágica y botánica oculta con definiciones sencillas.">
+
+    <!-- Color de la barra del navegador en celular, según el modo -->
+    <meta name="theme-color" content="#ede7d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1510" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+
+    <!-- Fuentes: Fraunces (títulos) e Instrument Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <!-- Atajo de teclado para saltar el menú (accesibilidad) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <!-- ENCABEZADO: logo, menú y botón de modo claro/oscuro. Igual en todas las páginas -->
+    <!-- Casillas del menú (celular) y del modo claro/oscuro. Van fuera del
+         encabezado y fijas en pantalla para que, al tocarlas, la página no se
+         desplace. Sus botones visibles son los <label> del encabezado. -->
+    <input type="checkbox" id="menu" class="menu-input" aria-label="Mostrar u ocultar el menú">
+    <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y modo oscuro">
+    <!-- Recuerda el modo elegido. Va aquí, justo después de #tema, para aplicarlo antes de pintar la página -->
+    <script src="../js/tema.js"></script>
+
+    <header class="encabezado">
+        <a href="../index.html" class="logo">
+            <img src="../img/logo.png" alt="" width="42" height="42">
+            <span>Herbario Arcano</span>
+        </a>
+
+        <!-- Menú hamburguesa en celular: este label activa la casilla #menu -->
+        <label for="menu" class="menu-boton" aria-hidden="true"><span class="menu-icono"></span>Menú</label>
+
+        <nav class="menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="plantas.html">Plantas</a></li>
+                <li><a href="simbolos.html">Símbolos</a></li>
+                <li><a href="recetas.html">Recetas</a></li>
+                <li><a href="articulos.html" aria-current="true">Artículos</a></li>
+            </ul>
+        </nav>
+
+        <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
+        <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
+    </header>
+
+    <main id="contenido">
+
+        <!-- MIGAS DE PAN: muestran dónde estás (Inicio › Artículos › Glosario) -->
+        <nav class="migas" aria-label="Ruta de navegación">
+            <ol>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="articulos.html">Artículos</a></li>
+                <li aria-current="page">Glosario</li>
+            </ol>
+        </nav>
+
+        <!-- HERO interno: título de la página dentro del arco -->
+        <section class="hero hero-interno">
+            <div class="arco">
+                <p class="fases" aria-hidden="true">A ✦ Z</p>
+                <h1>Glosario</h1>
+                <p class="hero-texto">Las palabras del herbario explicadas de forma sencilla, de la A a la Z.</p>
+            </div>
+        </section>
+
+        <!-- ABECEDARIO: salto rápido a cada letra -->
+        <nav class="seccion seccion-compacta abecedario" aria-label="Letras del glosario">
+            <ul>
+                    <li><a href="#letra-a" aria-label="Términos con A">A</a></li>
+                    <li><a href="#letra-c" aria-label="Términos con C">C</a></li>
+                    <li><a href="#letra-d" aria-label="Términos con D">D</a></li>
+                    <li><a href="#letra-e" aria-label="Términos con E">E</a></li>
+                    <li><a href="#letra-i" aria-label="Términos con I">I</a></li>
+                    <li><a href="#letra-m" aria-label="Términos con M">M</a></li>
+                    <li><a href="#letra-s" aria-label="Términos con S">S</a></li>
+                    <li><a href="#letra-t" aria-label="Términos con T">T</a></li>
+            </ul>
+        </nav>
+
+        <!-- TÉRMINOS agrupados por letra -->
+        <div class="seccion sin-arriba">
+            <section class="letra" id="letra-a" aria-labelledby="titulo-a">
+                <h2 id="titulo-a">A</h2>
+                <!-- DL: lista de definiciones (DT = término, DD = definición) -->
+                <dl>
+                    <dt id="alquimia">Alquimia</dt>
+                    <dd>Antigua práctica que buscaba transformar la materia y el espíritu; es la raíz de la química moderna.</dd>
+                    <dt id="amuleto">Amuleto</dt>
+                    <dd>Objeto que se lleva encima para proteger a quien lo usa. Puede contener hierbas secas.</dd>
+                </dl>
+            </section>
+            <section class="letra" id="letra-c" aria-labelledby="titulo-c">
+                <h2 id="titulo-c">C</h2>
+                <!-- DL: lista de definiciones (DT = término, DD = definición) -->
+                <dl>
+                    <dt id="correspondencia">Correspondencia</dt>
+                    <dd>Relación simbólica entre una planta y un planeta, un elemento o una intención.</dd>
+                </dl>
+            </section>
+            <section class="letra" id="letra-d" aria-labelledby="titulo-d">
+                <h2 id="titulo-d">D</h2>
+                <!-- DL: lista de definiciones (DT = término, DD = definición) -->
+                <dl>
+                    <dt id="decoccion">Decocción</dt>
+                    <dd>Preparación en la que la planta se hierve en agua. Se usa para raíces, cortezas y semillas duras.</dd>
+                </dl>
+            </section>
+            <section class="letra" id="letra-e" aria-labelledby="titulo-e">
+                <h2 id="titulo-e">E</h2>
+                <!-- DL: lista de definiciones (DT = término, DD = definición) -->
+                <dl>
+                    <dt id="elemental">Elemental</dt>
+                    <dd>Relativo a los cuatro elementos clásicos: fuego, agua, aire y tierra.</dd>
+                </dl>
+            </section>
+            <section class="letra" id="letra-i" aria-labelledby="titulo-i">
+                <h2 id="titulo-i">I</h2>
+                <!-- DL: lista de definiciones (DT = término, DD = definición) -->
+                <dl>
+                    <dt id="infusion">Infusión</dt>
+                    <dd>Preparación en la que se vierte agua caliente sobre la planta y se deja reposar unos minutos.</dd>
+                </dl>
+            </section>
+            <section class="letra" id="letra-m" aria-labelledby="titulo-m">
+                <h2 id="titulo-m">M</h2>
+                <!-- DL: lista de definiciones (DT = término, DD = definición) -->
+                <dl>
+                    <dt id="maceracion">Maceración</dt>
+                    <dd>Dejar una planta en agua, aceite o alcohol durante horas o días para extraer sus propiedades.</dd>
+                </dl>
+            </section>
+            <section class="letra" id="letra-s" aria-labelledby="titulo-s">
+                <h2 id="titulo-s">S</h2>
+                <!-- DL: lista de definiciones (DT = término, DD = definición) -->
+                <dl>
+                    <dt id="sahumerio">Sahumerio</dt>
+                    <dd>Quema de plantas secas o resinas para aromatizar o limpiar un espacio.</dd>
+                </dl>
+            </section>
+            <section class="letra" id="letra-t" aria-labelledby="titulo-t">
+                <h2 id="titulo-t">T</h2>
+                <!-- DL: lista de definiciones (DT = término, DD = definición) -->
+                <dl>
+                    <dt id="tintura">Tintura</dt>
+                    <dd>Extracto de una planta conservado en alcohol.</dd>
+                    <dt id="toxicidad">Toxicidad</dt>
+                    <dd>Capacidad de una planta de causar daño si se ingiere, se inhala o toca la piel.</dd>
+                    <dt id="tria-prima">Tria prima</dt>
+                    <dd>Los tres principios alquímicos de Paracelso: sal, azufre y mercurio.</dd>
+                </dl>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: marca, mapa del sitio, redes y contacto -->
+    <footer class="pie">
+        <div class="pie-rejilla">
+            <div>
+                <p class="pie-marca">Herbario Arcano</p>
+                <p>Herbolaria, símbolos y botánica oculta con fuentes verificadas y precauciones claras.</p>
+            </div>
+
+            <nav aria-label="Mapa del sitio">
+                <h2>Explora</h2>
+                <ul>
+                    <li><a href="plantas.html">Catálogo de plantas</a></li>
+                    <li><a href="simbolos.html">Símbolos</a></li>
+                    <li><a href="recetas.html">Recetas herbales</a></li>
+                    <li><a href="articulos.html">Artículos verificados</a></li>
+                    <li><a href="glosario.html">Glosario</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
+                    <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <a href="mailto:hola@herbarioarcano.com">hola@herbarioarcano.com</a>
+                </address>
+            </section>
+        </div>
+
+        <div class="pie-legal">
+            <p>&copy; <time datetime="2026">2026</time> Herbario Arcano. Contenido informativo: no sustituye la consulta con un profesional de la salud.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
