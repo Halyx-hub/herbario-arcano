@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título y descripción únicos por página. La canasta no se indexa -->
+    <title>Mi canasta | Herbario Arcano</title>
+    <meta name="description" content="Revisa las plantas de tu canasta, completa tus datos de entrega y envía tu pedido de Herbario Arcano por WhatsApp.">
+    <meta name="robots" content="noindex">
+
+    <!-- Color de la barra del navegador en celular, según el modo -->
+    <meta name="theme-color" content="#ede7d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1510" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+
+    <!-- Fuentes: Fraunces (títulos) e Instrument Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <!-- Canasta: lista de productos, carrito y compra (en este orden) -->
+    <script src="../js/productos.js" defer></script>
+    <script src="../js/carrito.js" defer></script>
+    <script src="../js/checkout.js" defer></script>
+</head>
+<body>
+
+    <!-- Atajo de teclado para saltar el menú (accesibilidad) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <!-- ENCABEZADO: logo, menú y botón de modo claro/oscuro. Igual en todas las páginas -->
+    <!-- Casillas del menú (celular) y del modo claro/oscuro. Van fuera del
+         encabezado y fijas en pantalla para que, al tocarlas, la página no se
+         desplace. Sus botones visibles son los <label> del encabezado. -->
+    <input type="checkbox" id="menu" class="menu-input" aria-label="Mostrar u ocultar el menú">
+    <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y modo oscuro">
+    <!-- Recuerda el modo elegido. Va aquí, justo después de #tema, para aplicarlo antes de pintar la página -->
+    <!-- <script src="../js/tema.js"></script> -->
+
+    <header class="encabezado">
+        <a href="../index.html" class="logo">
+            <img src="../img/logo.png" alt="Logo de Herbario Arcano: estrella, luna creciente y dos hojas en un círculo verde" width="42" height="42">
+            <span>Herbario Arcano</span>
+        </a>
+
+        <!-- Menú hamburguesa en celular: este label activa la casilla #menu -->
+        <label for="menu" class="menu-boton" aria-hidden="true"><span class="menu-icono"></span>Menú</label>
+
+        <nav class="menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="plantas.html">Plantas</a></li>
+                <li><a href="simbolos.html">Símbolos</a></li>
+                <li><a href="recetas.html">Recetas</a></li>
+                <li><a href="articulos.html">Artículos</a></li>
+            </ul>
+        </nav>
+
+        <!-- Canasta: lleva a Mi canasta. carrito.js escribe cuántos productos hay -->
+        <a href="canasta.html" class="canasta-enlace" aria-label="Ver mi canasta" title="Mi canasta" aria-current="page">
+            <span class="canasta-glifo" aria-hidden="true">⚱︎</span>
+            <span class="canasta-contador">0</span>
+        </a>
+
+        <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
+        <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
+    </header>
+
+    <main id="contenido">
+
+        <!-- HERO interno: título de la página dentro del arco -->
+        <section class="hero hero-interno">
+            <div class="arco">
+                <p class="fases" aria-hidden="true">☽ ✦ ☾</p>
+                <h1>Mi canasta</h1>
+                <p class="hero-texto">Revisa tus plantas, completa tus datos de entrega y envía tu pedido por WhatsApp.</p>
+            </div>
+        </section>
+
+        <!-- A) PRODUCTOS: carrito.js dibuja las filas de la tabla y calcula los totales -->
+        <section class="seccion seccion-compacta" id="canasta-productos" aria-labelledby="titulo-productos">
+            <h2 id="titulo-productos" class="canasta-titulo" tabindex="-1">Tus plantas</h2>
+
+            <div id="canasta-llena" hidden>
+                <div class="tabla-envoltura">
+                    <table class="tabla canasta-tabla">
+                        <caption>Precios demostrativos en pesos mexicanos (MXN). Puedes llevar de 1 a 99 piezas de cada planta.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="canasta-foto"><span class="visualmente-oculto">Foto</span></th>
+                                <th scope="col">Planta</th>
+                                <th scope="col" class="canasta-precio">Precio</th>
+                                <th scope="col">Cantidad</th>
+                                <th scope="col">Subtotal</th>
+                                <th scope="col"><span class="visualmente-oculto">Quitar</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="canasta-filas"></tbody>
+                    </table>
+                </div>
+
+                <dl class="canasta-cuentas">
+                    <dt>Subtotal</dt>
+                    <dd id="canasta-subtotal">$0.00 MXN</dd>
+                    <dt>Envío</dt>
+                    <dd id="canasta-envio">Elige una zona de envío</dd>
+                    <dt class="canasta-total">Total</dt>
+                    <dd class="canasta-total" id="canasta-total">$0.00 MXN</dd>
+                </dl>
+            </div>
+
+            <!-- Se muestra cuando no hay productos -->
+            <div class="canasta-vacia" id="canasta-vacia">
+                <p>Tu canasta está vacía</p>
+                <a href="plantas.html" class="boton-linea">Ver el catálogo de plantas</a>
+            </div>
+        </section>
+
+        <!-- B) DATOS DE ENTREGA: checkout.js valida cada campo y muestra el error a su lado -->
+        <section class="seccion seccion-compacta" aria-labelledby="titulo-entrega">
+            <h2 id="titulo-entrega" class="canasta-titulo">Datos de entrega</h2>
+            <p class="canasta-nota">Todos los campos son obligatorios. Solo se usan para armar el mensaje de tu pedido.</p>
+
+            <form id="form-entrega" class="formulario">
+                <fieldset>
+                    <legend>Contacto</legend>
+
+                    <div class="campo campo-ancho">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" autocomplete="name" required aria-describedby="error-nombre">
+                        <p class="campo-error" id="error-nombre"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" autocomplete="email" placeholder="nombre@correo.com" required aria-describedby="error-correo">
+                        <p class="campo-error" id="error-correo"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono (10 dígitos)</label>
+                        <input type="tel" id="telefono" name="telefono" inputmode="numeric" autocomplete="tel-national" placeholder="Ej. 5512345678" pattern="[0-9]{10}" required aria-describedby="error-telefono">
+                        <p class="campo-error" id="error-telefono"></p>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Dirección</legend>
+
+                    <div class="campo campo-ancho">
+                        <label for="calle">Calle y número</label>
+                        <input type="text" id="calle" name="calle" autocomplete="address-line1" placeholder="Ej. Av. de las Flores 123, int. 4" required aria-describedby="error-calle">
+                        <p class="campo-error" id="error-calle"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="colonia">Colonia</label>
+                        <input type="text" id="colonia" name="colonia" autocomplete="address-line2" required aria-describedby="error-colonia">
+                        <p class="campo-error" id="error-colonia"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="ciudad">Ciudad o municipio</label>
+                        <input type="text" id="ciudad" name="ciudad" autocomplete="address-level2" required aria-describedby="error-ciudad">
+                        <p class="campo-error" id="error-ciudad"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado" autocomplete="address-level1" required aria-describedby="error-estado">
+                            <option value="">Elige tu estado</option>
+                            <option>Aguascalientes</option>
+                            <option>Baja California</option>
+                            <option>Baja California Sur</option>
+                            <option>Campeche</option>
+                            <option>Chiapas</option>
+                            <option>Chihuahua</option>
+                            <option>Ciudad de México</option>
+                            <option>Coahuila</option>
+                            <option>Colima</option>
+                            <option>Durango</option>
+                            <option>Estado de México</option>
+                            <option>Guanajuato</option>
+                            <option>Guerrero</option>
+                            <option>Hidalgo</option>
+                            <option>Jalisco</option>
+                            <option>Michoacán</option>
+                            <option>Morelos</option>
+                            <option>Nayarit</option>
+                            <option>Nuevo León</option>
+                            <option>Oaxaca</option>
+                            <option>Puebla</option>
+                            <option>Querétaro</option>
+                            <option>Quintana Roo</option>
+                            <option>San Luis Potosí</option>
+                            <option>Sinaloa</option>
+                            <option>Sonora</option>
+                            <option>Tabasco</option>
+                            <option>Tamaulipas</option>
+                            <option>Tlaxcala</option>
+                            <option>Veracruz</option>
+                            <option>Yucatán</option>
+                            <option>Zacatecas</option>
+                        </select>
+                        <p class="campo-error" id="error-estado"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cp">Código postal (5 dígitos)</label>
+                        <input type="text" id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Ej. 06700" pattern="[0-9]{5}" required aria-describedby="error-cp">
+                        <p class="campo-error" id="error-cp"></p>
+                    </div>
+                </fieldset>
+
+                <!-- Zona de envío: al cambiarla se recalculan el envío y el total -->
+                <fieldset>
+                    <legend>Zona de envío</legend>
+
+                    <label class="opcion">
+                        <input type="radio" name="zona" value="local" required aria-describedby="error-zona">
+                        Entrega local
+                        <span class="opcion-costo">$60.00 MXN</span>
+                    </label>
+
+                    <label class="opcion">
+                        <input type="radio" name="zona" value="nacional" aria-describedby="error-zona">
+                        Envío nacional
+                        <span class="opcion-costo">$120.00 MXN</span>
+                    </label>
+
+                    <p class="campo-error campo-ancho" id="error-zona"></p>
+                </fieldset>
+
+                <div class="formulario-acciones">
+                    <button type="submit" class="boton">Revisar pedido</button>
+                    <p class="campo-error" id="error-revisar" role="alert"></p>
+                </div>
+            </form>
+        </section>
+
+        <!-- C y D) RESUMEN: aparece al revisar el pedido sin errores -->
+        <section class="seccion seccion-compacta resumen" id="resumen" aria-labelledby="titulo-resumen" hidden>
+            <h2 id="titulo-resumen" class="canasta-titulo" tabindex="-1">Resumen de tu pedido</h2>
+            <p class="resumen-folio" id="resumen-folio"></p>
+
+            <div class="resumen-rejilla">
+                <div>
+                    <h3>Productos</h3>
+                    <ul class="resumen-productos" id="resumen-productos"></ul>
+                    <dl class="atributos resumen-cuentas" id="resumen-cuentas"></dl>
+                </div>
+                <div>
+                    <h3>Entrega</h3>
+                    <dl class="atributos" id="resumen-entrega"></dl>
+                </div>
+            </div>
+
+            <div class="acciones" id="resumen-acciones">
+                <button type="button" class="boton" id="boton-whatsapp">Enviar pedido por WhatsApp</button>
+                <button type="button" class="boton-linea" id="boton-confirmar">Confirmar pedido</button>
+            </div>
+
+            <!-- Mensaje final con el número de pedido -->
+            <p class="confirmacion" id="confirmacion" role="status" tabindex="-1"></p>
+        </section>
+
+        <!-- E) AVISO: información complementaria (aside) -->
+        <aside class="seccion" aria-labelledby="titulo-aviso-tienda">
+            <div class="aviso">
+                <span class="glifo" aria-hidden="true">⚠︎</span>
+                <div>
+                    <h2 id="titulo-aviso-tienda">Antes de comprar</h2>
+                    <p>Productos para uso ritual, aromático y cultural. No sustituyen la atención médica. Esta tienda es una simulación académica.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Aviso flotante ("Se quitó…"): carrito.js escribe aquí y lo borra a los pocos segundos -->
+        <p class="canasta-aviso" role="status"></p>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: marca, mapa del sitio, redes y contacto -->
+    <footer class="pie">
+        <div class="pie-rejilla">
+            <div>
+                <p class="pie-marca">Herbario Arcano</p>
+                <p>Herbolaria, símbolos y botánica oculta con fuentes verificadas y precauciones claras.</p>
+            </div>
+
+            <nav aria-label="Mapa del sitio">
+                <h2>Explora</h2>
+                <ul>
+                    <li><a href="plantas.html">Catálogo de plantas</a></li>
+                    <li><a href="simbolos.html">Símbolos</a></li>
+                    <li><a href="recetas.html">Recetas herbales</a></li>
+                    <li><a href="articulos.html">Artículos verificados</a></li>
+                    <li><a href="glosario.html">Glosario</a></li>
+                    <li><a href="canasta.html">Mi canasta</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
+                    <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
+                    <li><a href="https://www.facebook.com/herbarioarcano" rel="me noopener">Facebook</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <a href="mailto:hola@herbarioarcano.com">hola@herbarioarcano.com</a>
+                </address>
+            </section>
+        </div>
+
+        <div class="pie-legal">
+            <p>&copy; <time datetime="2026">2026</time> Herbario Arcano. Contenido informativo: no sustituye la consulta con un profesional de la salud.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

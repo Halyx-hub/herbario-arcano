@@ -30,7 +30,8 @@ herbario-arcano/
 |   |-- simbolos.html     Símbolos planetarios, elementales y alquímicos
 |   |-- recetas.html      Recetas herbales paso a paso
 |   |-- articulos.html    Artículos con fuentes
-|   `-- glosario.html     Glosario de términos (A-Z)
+|   |-- glosario.html     Glosario de términos (A-Z)
+|   `-- canasta.html      Mi canasta: productos, datos de entrega y pedido
 |
 |-- img/                  Fotografías, logo y favicon
 |   |-- logo.png, favicon.png, banner.jpg
@@ -41,7 +42,34 @@ herbario-arcano/
 |       articulo-principiantes.jpg
 |
 `-- js/
-    `-- LEEME.txt         Carpeta reservada para la Etapa 5 (JavaScript)
+    |-- buscador.js       Filtra las fichas de Plantas y Símbolos al escribir
+    |-- tema.js           Recuerda el modo claro / oscuro elegido
+    |-- productos.js      Lista de productos (precios) y zonas de envío
+    |-- carrito.js        Canasta: agregar, quitar, cantidades, contador
+    |                     del encabezado y guardado en localStorage
+    `-- checkout.js       Solo en canasta.html: formulario, resumen,
+                          envío por WhatsApp y confirmación del pedido
+
+
+TIENDA (MI CANASTA)
+-------------------
+- En Plantas, cada ficha tiene su precio y el botón "Agregar a mi
+  canasta". La ruda pide confirmación antes de agregarse.
+- El círculo con el número, junto al botón de modo, lleva a Mi canasta
+  desde cualquier página. La canasta se guarda en el navegador
+  (localStorage, clave "herbario-canasta") y sigue ahí al recargar.
+- Los precios son demostrativos. Para cambiarlos, edita solo
+  js/productos.js: la ficha y la canasta los toman de ahí.
+- Es una simulación académica: no se cobra nada.
+
+Cómo cambiar el número de WhatsApp:
+1. Abre js/checkout.js.
+2. En las primeras líneas está:
+       const WHATSAPP_NUMERO = '52XXXXXXXXXX';
+3. Cambia 52XXXXXXXXXX por 52 + los 10 dígitos del número, todo
+   junto, sin "+", espacios ni guiones. Ejemplo: '525512345678'.
+Mientras siga el número de ejemplo, WhatsApp se abre sin destinatario
+y deja elegir el chat (sirve para probar).
 
 
 CÓMO ABRIRLO
@@ -59,8 +87,9 @@ cargar las fuentes tipográficas de Google Fonts.
 
 NOTAS
 -----
-- Sitio hecho solo con HTML y CSS. El menú del celular, el modo
-  claro/oscuro y las preguntas frecuentes funcionan sin JavaScript.
+- Sitio hecho con HTML, CSS y JavaScript sin librerías. El menú del
+  celular, el modo claro/oscuro y las preguntas frecuentes funcionan
+  sin JavaScript; el buscador y la canasta lo necesitan.
 - Diseño responsivo con @media en 980px, 860px, 768px, 560px y 480px.
 - Flexbox: encabezado, menú y pie de página.
 - Grid: tarjetas (secciones, plantas, símbolos) y catálogo.

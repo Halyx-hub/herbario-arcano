@@ -20,6 +20,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
 
     <link rel="stylesheet" href="../css/styles.css">
+
+    <!-- Canasta: lista de productos y carrito (contador del encabezado) -->
+    <script src="../js/productos.js" defer></script>
+    <script src="../js/carrito.js" defer></script>
 </head>
 <body>
 
@@ -53,6 +57,12 @@
                 <li><a href="articulos.html" aria-current="page">Artículos</a></li>
             </ul>
         </nav>
+
+        <!-- Canasta: lleva a Mi canasta. carrito.js escribe cuántos productos hay -->
+        <a href="canasta.html" class="canasta-enlace" aria-label="Ver mi canasta" title="Mi canasta">
+            <span class="canasta-glifo" aria-hidden="true">⚱︎</span>
+            <span class="canasta-contador">0</span>
+        </a>
 
         <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
         <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
@@ -189,6 +199,7 @@
                     <li><a href="recetas.html">Recetas herbales</a></li>
                     <li><a href="articulos.html">Artículos verificados</a></li>
                     <li><a href="glosario.html">Glosario</a></li>
+                    <li><a href="canasta.html">Mi canasta</a></li>
                 </ul>
             </nav>
 
@@ -198,6 +209,7 @@
                     <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
                     <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
                     <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
+                    <li><a href="https://www.facebook.com/herbarioarcano" rel="me noopener">Facebook</a></li>
                 </ul>
             </section>
 

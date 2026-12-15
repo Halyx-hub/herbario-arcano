@@ -23,6 +23,10 @@
 
     <!-- Buscador: filtra las fichas mientras escribes -->
     <script src="../js/buscador.js" defer></script>
+
+    <!-- Canasta: lista de productos y carrito (contador del encabezado) -->
+    <script src="../js/productos.js" defer></script>
+    <script src="../js/carrito.js" defer></script>
 </head>
 <body>
 
@@ -56,6 +60,12 @@
                 <li><a href="articulos.html">Artículos</a></li>
             </ul>
         </nav>
+
+        <!-- Canasta: lleva a Mi canasta. carrito.js escribe cuántos productos hay -->
+        <a href="canasta.html" class="canasta-enlace" aria-label="Ver mi canasta" title="Mi canasta">
+            <span class="canasta-glifo" aria-hidden="true">⚱︎</span>
+            <span class="canasta-contador">0</span>
+        </a>
 
         <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
         <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
@@ -124,6 +134,8 @@
                         <dd>Fuego</dd>
                     </dl>
                     <p class="precaucion"><strong>Precaución:</strong> en dosis altas no se recomienda durante el embarazo.</p>
+                    <p class="ficha-precio">$45.00 MXN</p>
+                    <button type="button" class="boton boton-agregar" data-producto="romero">Agregar a mi canasta<span class="visualmente-oculto">: romero</span></button>
                 </article>
                 <article class="ficha">
                     <img src="../img/ruda.jpg" alt="Planta de ruda con hojas pequeñas de color verde azulado" width="800" height="1000" loading="lazy">
@@ -137,6 +149,8 @@
                         <dd>Fuego</dd>
                     </dl>
                     <p class="precaucion"><strong>Precaución:</strong> es tóxica si se ingiere. Su savia con luz solar puede quemar la piel: usa guantes.</p>
+                    <p class="ficha-precio">$35.00 MXN</p>
+                    <button type="button" class="boton boton-agregar" data-producto="ruda">Agregar a mi canasta<span class="visualmente-oculto">: ruda</span></button>
                 </article>
             </div>
         </section>
@@ -163,6 +177,8 @@
                         <dd>Aire</dd>
                     </dl>
                     <p class="precaucion"><strong>Precaución:</strong> ventila el lugar: el humo irrita a personas con asma. Compra salvia cultivada, la silvestre está sobreexplotada.</p>
+                    <p class="ficha-precio">$85.00 MXN</p>
+                    <button type="button" class="boton boton-agregar" data-producto="salvia-blanca">Agregar a mi canasta<span class="visualmente-oculto">: salvia blanca</span></button>
                 </article>
                 <article class="ficha">
                     <img src="../img/pirul.jpg" alt="Rama de pirul con hojas delgadas y racimos de frutos rosados" width="800" height="1000" loading="lazy">
@@ -176,6 +192,8 @@
                         <dd>Fuego</dd>
                     </dl>
                     <p class="precaucion"><strong>Precaución:</strong> no ingieras sus frutos: pueden irritar el estómago. Su savia puede causar alergia en piel sensible.</p>
+                    <p class="ficha-precio">$30.00 MXN</p>
+                    <button type="button" class="boton boton-agregar" data-producto="pirul">Agregar a mi canasta<span class="visualmente-oculto">: pirul</span></button>
                 </article>
             </div>
         </section>
@@ -202,6 +220,8 @@
                         <dd>Aire</dd>
                     </dl>
                     <p class="precaucion"><strong>Precaución:</strong> el aceite esencial no debe ingerirse ni aplicarse sin diluir.</p>
+                    <p class="ficha-precio">$60.00 MXN</p>
+                    <button type="button" class="boton boton-agregar" data-producto="lavanda">Agregar a mi canasta<span class="visualmente-oculto">: lavanda</span></button>
                 </article>
                 <article class="ficha">
                     <img src="../img/manzanilla.jpg" alt="Flores de manzanilla blancas con centro amarillo" width="800" height="1000" loading="lazy">
@@ -215,6 +235,8 @@
                         <dd>Agua</dd>
                     </dl>
                     <p class="precaucion"><strong>Precaución:</strong> puede causar alergia en personas sensibles a la familia de las margaritas.</p>
+                    <p class="ficha-precio">$40.00 MXN</p>
+                    <button type="button" class="boton boton-agregar" data-producto="manzanilla">Agregar a mi canasta<span class="visualmente-oculto">: manzanilla</span></button>
                 </article>
             </div>
         </section>
@@ -226,6 +248,9 @@
                 <p>Revisa nuestras <a href="recetas.html">recetas herbales e infusiones</a> paso a paso.</p>
             </div>
         </aside>
+
+        <!-- Aviso flotante ("Se agregó…"): carrito.js escribe aquí y lo borra a los pocos segundos -->
+        <p class="canasta-aviso" role="status"></p>
 
     </main>
 
@@ -245,6 +270,7 @@
                     <li><a href="recetas.html">Recetas herbales</a></li>
                     <li><a href="articulos.html">Artículos verificados</a></li>
                     <li><a href="glosario.html">Glosario</a></li>
+                    <li><a href="canasta.html">Mi canasta</a></li>
                 </ul>
             </nav>
 
@@ -254,6 +280,7 @@
                     <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
                     <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
                     <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
+                    <li><a href="https://www.facebook.com/herbarioarcano" rel="me noopener">Facebook</a></li>
                 </ul>
             </section>
 

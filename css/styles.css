@@ -11,6 +11,7 @@
    8. Pie de página
    9. Responsivo (@media): 980px, 860px, 768px, 560px y 480px
    10. Ajustes de espaciado, recetas y catálogo
+   11. Canasta y compra (encabezado, fichas, Mi canasta, formulario)
 
    Maquetación:
    - Flexbox: encabezado (.encabezado), menú (.menu ul), pie (.pie-rejilla),
@@ -1944,5 +1945,532 @@ body::after {
 @media (max-width: 560px) {
     .categoria .especimenes {
         grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------- 11. CANASTA Y COMPRA ----------
+   Enlace a la canasta del encabezado, precio y botón de las fichas,
+   aviso flotante, tabla de Mi canasta, formulario de entrega y resumen.
+   Lo usan carrito.js (todas las páginas) y checkout.js (canasta.html). */
+
+/* Color de los mensajes de error. light-dark() usa el primer valor en modo
+   claro y el segundo en oscuro, según el color-scheme de cada paleta (sección 1) */
+:root {
+    --error: light-dark(#a3271d, #f0a08f);
+}
+
+/* Enlace a la canasta: círculo con borde dorado, igual que .tema-boton */
+.canasta-enlace {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex-shrink: 0;
+    border: 1px solid var(--borde-oro);
+    border-radius: 50%;
+    color: var(--oro);
+    text-decoration: none;
+    transition: box-shadow 0.3s ease;
+}
+
+.canasta-enlace:hover {
+    box-shadow: 0 0 18px var(--borde-oro);
+}
+
+/* En Mi canasta, el círculo se marca como página actual */
+.canasta-enlace[aria-current] {
+    border-color: var(--oro);
+}
+
+.canasta-glifo {
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", "DejaVu Sans", serif;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+/* Número de piezas: pastilla dorada en la esquina del círculo */
+.canasta-contador {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.5rem;
+    display: grid;
+    place-items: center;
+    min-width: 1.3rem;
+    height: 1.3rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--oro);
+    color: var(--sobre-oro);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Los <button> usan las mismas clases que los enlaces .boton y .boton-linea */
+button.boton,
+button.boton-linea {
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}
+
+button.boton {
+    border: 0;
+}
+
+button.boton-linea {
+    background: transparent;
+}
+
+/* Precio al final de cada ficha (plantas.html); debajo va el botón */
+.ficha-precio {
+    margin: 1.1rem 0 0.75rem;
+    font-family: var(--fuente-titulos);
+    font-size: 1.4rem;
+    color: var(--oro);
+}
+
+/* Aviso flotante ("Se agregó…"), abajo al centro. Vacío no se ve,
+   pero sigue en la página para que el lector de pantalla lo anuncie */
+.canasta-aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 60;
+    width: max-content;
+    max-width: calc(100% - 2.5rem);
+    margin: 0;
+    padding: 0.8rem 1.4rem;
+    transform: translateX(-50%);
+    background: var(--banda);
+    color: var(--sobre-banda);
+    border: 1px solid var(--borde-oro);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.canasta-aviso:empty {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+/* Títulos y notas de Mi canasta */
+.canasta-titulo {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-style: italic;
+}
+
+.canasta-nota {
+    color: var(--texto-suave);
+}
+
+/* Tabla de productos (usa .tabla de la sección 7) */
+.canasta-tabla img {
+    width: 3rem;
+    height: 3.75rem;
+    object-fit: cover;
+    border-radius: var(--arco);
+}
+
+.canasta-tabla tbody th {
+    font-size: 1.25rem;
+}
+
+.canasta-tabla .cientifico {
+    display: block;
+    margin: 0.15rem 0 0;
+    font-family: var(--fuente-texto);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* Precio por pieza bajo el nombre: solo en celular (ver @media 560px) */
+.canasta-unitario {
+    display: none;
+}
+
+/* Números del mismo ancho para que los precios se alineen */
+.canasta-tabla td,
+.canasta-cuentas dd {
+    font-variant-numeric: tabular-nums;
+}
+
+.canasta-cantidad {
+    width: 4.5rem;
+    padding: 0.5rem 0.6rem;
+    font: inherit;
+    color: var(--texto);
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+
+.canasta-cantidad:focus {
+    border-color: var(--oro);
+}
+
+.canasta-quitar {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Subtotal, envío y total debajo de la tabla (Grid) */
+.canasta-cuentas {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: end;
+    gap: 0.4rem 0; /* sin hueco entre columnas: la línea del total no se corta */
+    margin: 1.5rem 0 0;
+}
+
+.canasta-cuentas dt {
+    color: var(--salvia);
+}
+
+.canasta-cuentas dd {
+    margin: 0;
+    padding-left: 2.5rem;
+    text-align: right;
+}
+
+.canasta-cuentas .canasta-total {
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--borde-oro);
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    color: var(--oro);
+}
+
+/* Canasta vacía */
+.canasta-vacia {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    background: var(--superficie);
+    border: 1px dashed var(--borde-oro);
+    border-radius: var(--radio);
+}
+
+.canasta-vacia p {
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    font-style: italic;
+}
+
+/* Formulario de entrega: cada fieldset es una tarjeta de dos columnas (Grid) */
+.formulario {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 52rem;
+}
+
+.formulario fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+    min-width: 0;
+    margin: 0;
+    padding: 1.25rem 1.5rem 1.5rem;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+
+.formulario legend {
+    padding: 0 0.5rem;
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-style: italic;
+}
+
+/* Campo que ocupa las dos columnas */
+.campo-ancho {
+    grid-column: 1 / -1;
+}
+
+.formulario input:not([type="radio"]),
+.formulario select {
+    width: 100%;
+    height: 2.9rem;
+    padding: 0.6rem 1rem;
+    font: inherit;
+    font-size: 0.98rem;
+    color: var(--texto);
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+    border-color: var(--oro);
+}
+
+/* Campo con error: borde y mensaje en el color de error */
+.formulario input[aria-invalid="true"]:not([type="radio"]),
+.formulario select[aria-invalid="true"] {
+    border-color: var(--error);
+    box-shadow: 0 0 0 1px var(--error);
+}
+
+.campo-error {
+    margin: 0;
+    color: var(--error);
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.campo-error:empty {
+    display: none;
+}
+
+/* Zona de envío: cada opción es una píldora que se marca al elegirla */
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1.1rem;
+    border: 1px solid var(--borde-oro);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.opcion input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--oro);
+}
+
+.opcion-costo {
+    margin-left: auto;
+    color: var(--oro);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.opcion:has(input:checked) {
+    border-color: var(--oro);
+    background: color-mix(in srgb, var(--oro) 9%, transparent);
+}
+
+.opcion:has(input[aria-invalid="true"]) {
+    border-color: var(--error);
+}
+
+.formulario-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Resumen del pedido */
+.resumen-folio {
+    color: var(--salvia);
+    font-weight: 600;
+}
+
+.resumen-rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+    padding: 1.75rem;
+    background: var(--superficie);
+    border: 1px solid var(--borde-oro);
+    border-radius: var(--radio);
+}
+
+.resumen h3 {
+    font-size: 1.35rem;
+}
+
+.resumen-productos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.resumen-productos li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+/* Los importes no se parten en dos líneas */
+.resumen-productos li span:last-child,
+.resumen-cuentas dd {
+    white-space: nowrap;
+}
+
+.resumen .atributos {
+    margin: 1rem 0 0;
+}
+
+.resumen .atributos dd {
+    overflow-wrap: anywhere; /* correos y direcciones largas no se salen */
+}
+
+.resumen-cuentas dt:last-of-type,
+.resumen-cuentas dd:last-of-type {
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    color: var(--oro);
+}
+
+.resumen .acciones {
+    justify-content: flex-start;
+    margin-top: 1.5rem;
+}
+
+/* Mensaje final con el número de pedido (vacío no se ve) */
+.confirmacion {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--salvia);
+    background: color-mix(in srgb, var(--salvia) 12%, transparent);
+    border-radius: 0 var(--radio) var(--radio) 0;
+    font-size: 1.05rem;
+}
+
+.confirmacion:empty {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Tablet: con la canasta hay un botón más en el encabezado; se juntan un poco.
+   Solo hasta 861px: en celular manda la sección 9 (menú hamburguesa). */
+@media (min-width: 861px) and (max-width: 980px) {
+    .encabezado {
+        gap: 1rem;
+    }
+
+    .menu a {
+        padding-inline: 0.7rem;
+    }
+}
+
+/* Celular: la canasta va junto al botón de modo, antes de "Menú".
+   Misma posición (order: 2) que .tema-boton y antes que él en el HTML */
+@media (max-width: 860px) {
+    .canasta-enlace {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .canasta-enlace + .tema-boton {
+        margin-left: 0;
+    }
+
+    .resumen-rejilla {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .formulario fieldset {
+        padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .resumen-rejilla {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 560px) {
+    /* Formulario en una columna */
+    .formulario fieldset {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tabla compacta para que quepa sin deslizar: sin foto ni columna
+       Precio (el precio por pieza pasa bajo el nombre) */
+    .canasta-tabla {
+        min-width: 0;
+    }
+
+    .canasta-foto,
+    .canasta-precio {
+        display: none;
+    }
+
+    .canasta-unitario {
+        display: block;
+        font-family: var(--fuente-texto);
+        font-size: 0.85rem;
+        color: var(--texto-suave);
+    }
+
+    .canasta-tabla th,
+    .canasta-tabla td {
+        padding: 0.75rem 0.4rem;
+    }
+
+    /* La columna Planta queda pegada a la orilla */
+    .canasta-tabla thead th:nth-child(2),
+    .canasta-tabla tbody th {
+        padding-left: 0;
+    }
+
+    .canasta-tabla tbody th {
+        font-size: 1.1rem;
+    }
+
+    .canasta-cantidad {
+        width: 3.5rem;
+    }
+
+    .canasta-quitar {
+        padding: 0.4rem 0.75rem;
+    }
+
+    .canasta-cuentas {
+        grid-template-columns: 1fr auto;
+        justify-content: stretch;
+    }
+
+    .canasta-cuentas .canasta-total {
+        font-size: 1.25rem;
+    }
+
+    .formulario-acciones .boton {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .canasta-enlace {
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    /* "Menú" queda solo con su ícono, en círculo como la canasta y el modo,
+       para que el encabezado siga en una sola fila. El label ya es
+       aria-hidden: el nombre accesible lo da la casilla #menu */
+    .menu-boton {
+        justify-content: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        padding: 0;
+        gap: 0;
+        border-radius: 50%;
+        font-size: 0;
+    }
+
+    .opcion {
+        flex-wrap: wrap;
+        border-radius: var(--radio);
+    }
+
+    .canasta-aviso {
+        bottom: 1rem;
     }
 }
