@@ -2032,6 +2032,13 @@ button.boton-linea {
     color: var(--oro);
 }
 
+/* Presentación junto al precio ("· 50 g (seco)"), en letra de texto más chica */
+.ficha-presentacion {
+    font-family: var(--fuente-texto);
+    font-size: 0.95rem;
+    color: var(--texto-suave);
+}
+
 /* Aviso flotante ("Se agregó…"), abajo al centro. Vacío no se ve,
    pero sigue en la página para que el lector de pantalla lo anuncie */
 .canasta-aviso {
@@ -2089,9 +2096,16 @@ button.boton-linea {
     font-style: italic;
 }
 
-/* Precio por pieza bajo el nombre: solo en celular (ver @media 560px) */
+/* Precio y presentación bajo el nombre: solo en celular (ver @media 560px) */
 .canasta-unitario {
     display: none;
+}
+
+/* Presentación bajo el precio, en la columna Precio */
+.canasta-presentacion {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
 }
 
 /* Números del mismo ancho para que los precios se alineen */

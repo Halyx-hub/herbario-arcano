@@ -58,8 +58,11 @@ TIENDA (MI CANASTA)
 - El círculo con el número, junto al botón de modo, lleva a Mi canasta
   desde cualquier página. La canasta se guarda en el navegador
   (localStorage, clave "herbario-canasta") y sigue ahí al recargar.
-- Los precios son demostrativos. Para cambiarlos, edita solo
-  js/productos.js: la ficha y la canasta los toman de ahí.
+- El precio y la presentación de cada planta (ej. $18.00 MXN · 50 g)
+  están solo en js/productos.js. La ficha, la canasta y el mensaje de
+  WhatsApp los toman de ahí: para cambiarlos, edita solo ese archivo.
+  La canasta guarda solo { id: cantidad }, así que los totales siempre
+  se calculan con los precios actuales.
 - Es una simulación académica: no se cobra nada.
 
 Cómo cambiar el número de WhatsApp:
