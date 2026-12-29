@@ -9,10 +9,10 @@ Equipo: MAZAPANES
 
 INTEGRANTES
 -----------
-1. Hannah Jailyne Torres Tlacuilo
-2. Allison Erin Cabildo Salazar
-3. Natalia Barroso Gutierrez
-4. María Fernanda López Herrera 
+1. Hannah Torres T.
+2. Allison Cabildo S.
+3. Natalia Barroso G.
+4. Fernanda López H.
 
 
 ESTRUCTURA DE CARPETAS
@@ -44,7 +44,8 @@ herbario-arcano/
 `-- js/
     |-- buscador.js       Filtra las fichas de Plantas y Símbolos al escribir
     |-- tema.js           Recuerda el modo claro / oscuro elegido
-    |-- productos.js      Lista de productos (precios) y zonas de envío
+    |-- productos.js      Lista de productos (precios), zonas de envío
+    |                     y formas de pago simuladas
     |-- carrito.js        Canasta: agregar, quitar, cantidades, contador
     |                     del encabezado y guardado en localStorage
     `-- checkout.js       Solo en canasta.html: formulario, resumen,
@@ -63,16 +64,14 @@ TIENDA (MI CANASTA)
   WhatsApp los toman de ahí: para cambiarlos, edita solo ese archivo.
   La canasta guarda solo { id: cantidad }, así que los totales siempre
   se calculan con los precios actuales.
-- Es una simulación académica: no se cobra nada.
+- La forma de pago (SPEI, Mercado Pago o Clip) es simulada: solo se
+  elige una opción. No se cobra nada ni se piden datos bancarios.
 
-Cómo cambiar el número de WhatsApp:
-1. Abre js/checkout.js.
-2. En las primeras líneas está:
-       const WHATSAPP_NUMERO = '52XXXXXXXXXX';
-3. Cambia 52XXXXXXXXXX por 52 + los 10 dígitos del número, todo
-   junto, sin "+", espacios ni guiones. Ejemplo: '525512345678'.
-Mientras siga el número de ejemplo, WhatsApp se abre sin destinatario
-y deja elegir el chat (sirve para probar).
+Cómo funciona el botón de WhatsApp:
+La tienda no tiene número propio. El botón abre WhatsApp en el chat de
+la misma persona: 52 (México) + los 10 dígitos que escribió en
+"Teléfono". El número no se guarda y el mensaje solo se envía si la
+persona lo manda.
 
 
 CÓMO ABRIRLO

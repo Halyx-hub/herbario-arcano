@@ -2,7 +2,7 @@
    HERBARIO ARCANO · Compra (solo canasta.html)
    1. Cantidades y botón "Quitar" de la tabla
    2. Zona de envío: recalcula el envío y el total
-   3. Validación del formulario "Datos de entrega"
+   3. Validación del formulario (entrega, zona y forma de pago)
    4. Resumen del pedido ("Revisar pedido")
    5. Envío por WhatsApp y "Confirmar pedido"
    Usa los datos de productos.js y las funciones de carrito.js
@@ -11,12 +11,10 @@
    validación del navegador (required, pattern, type="email").
    ========================================================== */
 
-// NÚMERO DE WHATSAPP DE LA TIENDA
-// Escribe aquí el número real: 52 (México) + los 10 dígitos, todo junto,
-// sin "+", espacios ni guiones. Ejemplo: '525512345678'.
-// Mientras siga el de ejemplo, WhatsApp se abre sin destinatario
-// y deja elegir el chat (sirve para probar).
-const WHATSAPP_NUMERO = '522222501146';
+// WHATSAPP: la tienda es una simulación y no tiene número propio. El pedido se
+// abre en el chat de la misma persona: 52 (México) + los 10 dígitos que
+// escribió en "Teléfono". Ese número no se guarda en ningún lado.
+const WHATSAPP_PAIS = '52';
 
 const formulario = document.getElementById('form-entrega');
 const seccionResumen = document.getElementById('resumen');
@@ -34,6 +32,18 @@ function ocultarResumen() {
     seccionResumen.hidden = true;
     pedido = null;
 }
+
+// Si la canasta cambia en otra pestaña, el resumen por confirmar tampoco vale
+window.addEventListener('storage', function (evento) {
+    if (pedido && (evento.key === CLAVE_CANASTA || evento.key === null)) ocultarResumen();
+});
+
+// Al volver con "Atrás", el navegador puede dejar marcada la zona de envío:
+// se recalcula el total. Si la página viene de su memoria, se revisa de nuevo
+window.addEventListener('pageshow', function (evento) {
+    if (evento.persisted && pedido) ocultarResumen();
+    mostrarTotales();
+});
 
 
 /* ---------- 1. Tabla: cantidades y "Quitar" ---------- */
@@ -65,9 +75,10 @@ formulario.querySelectorAll('input[name="zona"]').forEach(function (opcion) {
 });
 
 formulario.addEventListener('change', function (evento) {
-    if (evento.target.name !== 'zona') return;
-    renderizar(); // recalcula envío y total
-    if (evento.target.getAttribute('aria-invalid')) validarZona();
+    const nombre = evento.target.name;
+    if (!OPCIONES[nombre]) return; // solo la zona de envío y la forma de pago
+    if (nombre === 'zona') mostrarTotales(); // recalcula envío y total
+    if (evento.target.getAttribute('aria-invalid')) validarOpcion(nombre);
 });
 
 
@@ -105,6 +116,12 @@ const REGLAS = {
     }
 };
 
+// Grupos en los que hay que elegir una opción, y su mensaje de error
+const OPCIONES = {
+    zona: 'Elige una zona de envío.',
+    pago: 'Elige una forma de pago.'
+};
+
 // "55 1234-5678" → "5512345678"
 function soloDigitos(texto) {
     return texto.replace(/[\s-]/g, '');
@@ -131,11 +148,15 @@ function validarCampo(id) {
     return mensaje === '';
 }
 
-function validarZona() {
-    const elegida = formulario.querySelector('input[name="zona"]:checked');
-    const mensaje = elegida ? '' : 'Elige una zona de envío.';
-    formulario.querySelectorAll('input[name="zona"]').forEach(function (opcion) {
-        marcarError(opcion, 'error-zona', mensaje);
+// Opción marcada en un grupo ("zona" o "pago"), o null si no hay
+function opcionElegida(nombre) {
+    return formulario.querySelector('input[name="' + nombre + '"]:checked');
+}
+
+function validarOpcion(nombre) {
+    const mensaje = opcionElegida(nombre) ? '' : OPCIONES[nombre];
+    formulario.querySelectorAll('input[name="' + nombre + '"]').forEach(function (opcion) {
+        marcarError(opcion, 'error-' + nombre, mensaje);
     });
     return mensaje === '';
 }
@@ -146,7 +167,9 @@ function validarFormulario() {
     Object.keys(REGLAS).forEach(function (id) {
         if (!validarCampo(id) && !primerError) primerError = document.getElementById(id);
     });
-    if (!validarZona() && !primerError) primerError = formulario.querySelector('input[name="zona"]');
+    Object.keys(OPCIONES).forEach(function (nombre) {
+        if (!validarOpcion(nombre) && !primerError) primerError = formulario.querySelector('input[name="' + nombre + '"]');
+    });
 
     if (primerError) primerError.focus();
     return primerError === null;
@@ -164,7 +187,7 @@ formulario.addEventListener('input', function (evento) {
 
 // Junta en un objeto todo lo que va en el resumen y en el mensaje de WhatsApp
 function armarPedido() {
-    const zona = ENVIOS[formulario.querySelector('input[name="zona"]:checked').value];
+    const zona = ENVIOS[opcionElegida('zona').value];
     const subtotal = calcularSubtotal();
 
     return {
@@ -182,6 +205,7 @@ function armarPedido() {
         zona: zona.nombre,
         envio: zona.costo,
         total: subtotal + zona.costo,
+        pago: PAGOS[opcionElegida('pago').value],
         nombre: valorDe('nombre'),
         correo: valorDe('correo'),
         telefono: soloDigitos(valorDe('telefono')),
@@ -228,7 +252,8 @@ function mostrarResumen() {
         ['Nombre', pedido.nombre],
         ['Correo', pedido.correo],
         ['Teléfono', pedido.telefono],
-        ['Dirección', pedido.direccion]
+        ['Dirección', pedido.direccion],
+        ['Pago', pedido.pago + ' (simulado)']
     ]);
 
     mensajeConfirmacion.textContent = '';
@@ -270,6 +295,7 @@ function mensajeWhatsApp() {
         'Subtotal: ' + formatoDinero(pedido.subtotal),
         'Envío (' + pedido.zona + '): ' + formatoDinero(pedido.envio),
         '*Total: ' + formatoDinero(pedido.total) + '*',
+        'Forma de pago (simulada): ' + pedido.pago,
         '',
         '*Datos de entrega*',
         'Nombre: ' + pedido.nombre,
@@ -282,17 +308,19 @@ function mensajeWhatsApp() {
 }
 
 document.getElementById('boton-whatsapp').addEventListener('click', function () {
+    if (!pedido) return; // sin pedido revisado no hay nada que enviar
     // encodeURIComponent convierte espacios, acentos y saltos de línea
     // en un texto que se puede poner dentro de la dirección (URL)
-    const numero = /^\d{11,15}$/.test(WHATSAPP_NUMERO) ? WHATSAPP_NUMERO : '';
-    const url = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(mensajeWhatsApp());
+    const url = 'https://wa.me/' + WHATSAPP_PAIS + pedido.telefono + '?text=' + encodeURIComponent(mensajeWhatsApp());
     window.open(url, '_blank', 'noopener');
 });
 
 document.getElementById('boton-confirmar').addEventListener('click', function () {
+    if (!pedido) return; // un doble clic no confirma dos veces
     mensajeConfirmacion.textContent = '¡Gracias, ' + pedido.nombre + '! Tu pedido ' + pedido.folio +
-        ' quedó confirmado. Te escribiremos para acordar el pago y la entrega.';
+        ' quedó confirmado. Forma de pago: ' + pedido.pago + ' (simulación académica: no se cobró nada).';
     accionesResumen.hidden = true; // el resumen se queda como comprobante
+    pedido = null; // ya se confirmó: no se puede enviar ni confirmar otra vez
 
     formulario.reset();
     vaciar(); // canasta y localStorage en blanco; también recalcula los totales

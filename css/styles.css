@@ -2260,6 +2260,13 @@ button.boton-linea {
     accent-color: var(--oro);
 }
 
+/* Forma de pago: tres opciones en una fila (en celular, una columna) */
+@media (min-width: 561px) {
+    .formulario .formulario-pago {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 .opcion-costo {
     margin-left: auto;
     color: var(--oro);
@@ -2341,6 +2348,12 @@ button.boton-linea {
 .resumen .acciones {
     justify-content: flex-start;
     margin-top: 1.5rem;
+}
+
+/* Nota de WhatsApp: en su propio renglón, debajo de los botones */
+.resumen-nota {
+    width: 100%;
+    margin: 0;
 }
 
 /* Mensaje final con el número de pedido (vacío no se ve) */

@@ -1,7 +1,7 @@
 /* ==========================================================
    HERBARIO ARCANO · Productos de la tienda
    Datos de las plantas que se pueden agregar a la canasta y
-   de las zonas de envío. Los precios son demostrativos, en
+   de las zonas de envío y formas de pago. Los precios son demostrativos, en
    pesos mexicanos (MXN). Lo usan carrito.js y checkout.js,
    por eso se carga antes que ellos en todas las páginas.
      id          → el mismo que el data-producto del botón
@@ -76,4 +76,11 @@ const PRODUCTOS = [
 const ENVIOS = {
     local: { nombre: 'Entrega local', costo: 60 },
     nacional: { nombre: 'Envío nacional', costo: 120 }
+};
+
+// Formas de pago simuladas: la clave es el value de cada opción en canasta.html
+const PAGOS = {
+    spei: 'Transferencia SPEI',
+    mercadopago: 'Mercado Pago',
+    clip: 'Clip'
 };

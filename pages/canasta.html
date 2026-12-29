@@ -235,6 +235,31 @@
                     <p class="campo-error campo-ancho" id="error-zona"></p>
                 </fieldset>
 
+                <!-- Forma de pago simulada: solo se elige una opción, nunca se piden datos bancarios.
+                     Los value son las claves de PAGOS en productos.js -->
+                <fieldset class="formulario-pago">
+                    <legend>Forma de pago (simulada)</legend>
+
+                    <p class="canasta-nota campo-ancho">Simulación académica: no se cobra nada ni se piden datos bancarios.</p>
+
+                    <label class="opcion">
+                        <input type="radio" name="pago" value="spei" required aria-describedby="error-pago">
+                        Transferencia SPEI
+                    </label>
+
+                    <label class="opcion">
+                        <input type="radio" name="pago" value="mercadopago" aria-describedby="error-pago">
+                        Mercado Pago
+                    </label>
+
+                    <label class="opcion">
+                        <input type="radio" name="pago" value="clip" aria-describedby="error-pago">
+                        Clip
+                    </label>
+
+                    <p class="campo-error campo-ancho" id="error-pago"></p>
+                </fieldset>
+
                 <div class="formulario-acciones">
                     <button type="submit" class="boton">Revisar pedido</button>
                     <p class="campo-error" id="error-revisar" role="alert"></p>
@@ -254,14 +279,15 @@
                     <dl class="atributos resumen-cuentas" id="resumen-cuentas"></dl>
                 </div>
                 <div>
-                    <h3>Entrega</h3>
+                    <h3>Entrega y pago</h3>
                     <dl class="atributos" id="resumen-entrega"></dl>
                 </div>
             </div>
 
             <div class="acciones" id="resumen-acciones">
-                <button type="button" class="boton" id="boton-whatsapp">Enviar pedido por WhatsApp</button>
+                <button type="button" class="boton" id="boton-whatsapp" aria-describedby="nota-whatsapp">Enviar pedido por WhatsApp</button>
                 <button type="button" class="boton-linea" id="boton-confirmar">Confirmar pedido</button>
+                <p class="canasta-nota resumen-nota" id="nota-whatsapp">WhatsApp se abre en el chat de tu propio número, el que escribiste arriba. No se guarda y nada se envía hasta que tú mandes el mensaje.</p>
             </div>
 
             <!-- Mensaje final con el número de pedido -->
@@ -307,7 +333,7 @@
             <section>
                 <h2>Síguenos</h2>
                 <ul>
-                    <li><a href="https://www.instagram.com/herbarioarcano" rel="me noopener">Instagram</a></li>
+                    <li><a href="https://www.instagram.com/herbarioarcano.mx" rel="me noopener">Instagram</a></li>
                     <li><a href="https://www.tiktok.com/@herbarioarcano" rel="me noopener">TikTok</a></li>
                     <li><a href="https://www.pinterest.com/herbarioarcano" rel="me noopener">Pinterest</a></li>
                     <li><a href="https://www.facebook.com/herbarioarcano" rel="me noopener">Facebook</a></li>

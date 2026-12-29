@@ -115,7 +115,7 @@ function cambiarCantidad(id, cantidad) {
     if (isNaN(nueva) || nueva < 1) nueva = 1;
     carrito[id] = Math.min(nueva, CANTIDAD_MAXIMA);
     guardar();
-    renderizar();
+    actualizarFila(id);
 }
 
 // Deja la canasta en blanco y la borra del navegador (al confirmar el pedido)
@@ -242,27 +242,42 @@ function renderizar() {
             nombre,
             precio,
             crearCelda(cantidad),
-            crearCelda(formatoDinero(producto.precio * carrito[id])), // subtotal de la fila
+            crearCelda(formatoDinero(producto.precio * carrito[id]), 'canasta-importe'), // subtotal de la fila
             crearCelda(quitar)
         );
         filas.append(fila);
     });
 
-    // Subtotal, envío y total
-    const subtotal = calcularSubtotal();
-    const envio = calcularEnvio();
     const vacia = Object.keys(carrito).length === 0;
-
     document.getElementById('canasta-llena').hidden = vacia;
     document.getElementById('canasta-vacia').hidden = !vacia;
-    document.getElementById('canasta-subtotal').textContent = formatoDinero(subtotal);
-    document.getElementById('canasta-envio').textContent = envio ? formatoDinero(envio) : 'Elige una zona de envío';
-    document.getElementById('canasta-total').textContent = formatoDinero(subtotal + envio) + (envio ? '' : ' + envío');
+    mostrarTotales();
 
     if (idEnfocado) {
         const campo = filas.querySelector('.canasta-cantidad[data-producto="' + idEnfocado + '"]');
         if (campo) campo.focus();
     }
+}
+
+// Escribe el subtotal, el envío y el total debajo de la tabla
+function mostrarTotales() {
+    const subtotal = calcularSubtotal();
+    const envio = calcularEnvio();
+    document.getElementById('canasta-subtotal').textContent = formatoDinero(subtotal);
+    document.getElementById('canasta-envio').textContent = envio ? formatoDinero(envio) : 'Elige una zona de envío';
+    document.getElementById('canasta-total').textContent = formatoDinero(subtotal + envio) + (envio ? '' : ' + envío');
+}
+
+// Al cambiar una cantidad solo se actualiza su fila, sin volver a dibujar la
+// tabla: así no se pierden el foco del teclado ni el clic en "Quitar"
+function actualizarFila(id) {
+    actualizarContador();
+    const campo = document.querySelector('.canasta-cantidad[data-producto="' + id + '"]');
+    if (!campo) return;
+    campo.value = carrito[id];
+    campo.closest('tr').querySelector('.canasta-importe').textContent =
+        formatoDinero(buscarProducto(id).precio * carrito[id]);
+    mostrarTotales();
 }
 
 
