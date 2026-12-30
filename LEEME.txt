@@ -31,7 +31,8 @@ herbario-arcano/
 |   |-- recetas.html      Recetas herbales paso a paso
 |   |-- articulos.html    Artículos con fuentes
 |   |-- glosario.html     Glosario de términos (A-Z)
-|   `-- canasta.html      Mi canasta: productos, datos de entrega y pedido
+|   |-- canasta.html      Mi canasta: productos, datos de entrega y pedido
+|   `-- nosotros.html     Quiénes somos, misión, visión y valores del proyecto
 |
 |-- img/                  Fotografías, logo y favicon
 |   |-- logo.png, favicon.png, banner.jpg

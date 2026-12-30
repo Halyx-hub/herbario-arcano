@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título y descripción únicos por página -->
+    <title>Nosotros | Herbario Arcano</title>
+    <meta name="description" content="Conoce Herbario Arcano, un proyecto académico del equipo Mazapanes de la UVM: quiénes somos, nuestra misión, nuestra visión y lo que nos guía.">
+
+    <!-- Color de la barra del navegador en celular, según el modo -->
+    <meta name="theme-color" content="#ede7d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1510" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+
+    <!-- Fuentes: Fraunces (títulos) e Instrument Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <!-- Canasta: lista de productos y carrito (contador del encabezado) -->
+    <script src="../js/productos.js" defer></script>
+    <script src="../js/carrito.js" defer></script>
+</head>
+<body>
+
+    <!-- Atajo de teclado para saltar el menú (accesibilidad) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <!-- ENCABEZADO: logo, menú y botón de modo claro/oscuro. Igual en todas las páginas -->
+    <!-- Casillas del menú (celular) y del modo claro/oscuro. Van fuera del
+         encabezado y fijas en pantalla para que, al tocarlas, la página no se
+         desplace. Sus botones visibles son los <label> del encabezado. -->
+    <input type="checkbox" id="menu" class="menu-input" aria-label="Mostrar u ocultar el menú">
+    <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y modo oscuro">
+    <!-- Recuerda el modo elegido. Va aquí, justo después de #tema, para aplicarlo antes de pintar la página -->
+    <script src="../js/tema.js"></script>
+
+    <header class="encabezado">
+        <a href="../index.html" class="logo">
+            <img src="../img/logo.png" alt="Logo de Herbario Arcano: estrella, luna creciente y dos hojas en un círculo verde" width="42" height="42">
+            <span>Herbario Arcano</span>
+        </a>
+
+        <!-- Menú hamburguesa en celular: este label activa la casilla #menu -->
+        <label for="menu" class="menu-boton" aria-hidden="true"><span class="menu-icono"></span>Menú</label>
+
+        <nav class="menu" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="plantas.html">Plantas</a></li>
+                <li><a href="simbolos.html">Símbolos</a></li>
+                <li><a href="recetas.html">Recetas</a></li>
+                <li><a href="articulos.html">Artículos</a></li>
+            </ul>
+        </nav>
+
+        <!-- Canasta: lleva a Mi canasta. carrito.js escribe cuántos productos hay -->
+        <a href="canasta.html" class="canasta-enlace" aria-label="Ver mi canasta" title="Mi canasta">
+            <span class="canasta-glifo" aria-hidden="true">⚱︎</span>
+            <span class="canasta-contador">0</span>
+        </a>
+
+        <!-- Modo claro / oscuro: este label activa la casilla #tema, que cambia la paleta con CSS (:has) -->
+        <label for="tema" class="tema-boton" title="Modo claro / oscuro" aria-hidden="true"></label>
+    </header>
+
+    <main id="contenido">
+
+        <!-- MIGAS DE PAN: muestran dónde estás (Inicio › Nosotros) -->
+        <nav class="migas" aria-label="Ruta de navegación">
+            <ol>
+                <li><a href="../index.html">Inicio</a></li>
+                <li aria-current="page">Nosotros</li>
+            </ol>
+        </nav>
+
+        <!-- HERO interno: título de la página dentro del arco -->
+        <section class="hero hero-interno">
+            <div class="arco">
+                <p class="fases" aria-hidden="true">☽ ✦ ☾</p>
+                <h1>Nosotros</h1>
+                <p class="hero-texto">Tradición, símbolos y cuidado en un mismo herbario.</p>
+            </div>
+        </section>
+
+        <!-- PRESENTACIÓN: usa la columna de lectura de los artículos (.articulo) -->
+        <section class="seccion seccion-compacta articulo" aria-labelledby="titulo-quienes">
+            <h2 id="titulo-quienes">Quiénes somos</h2>
+            <p>Herbario Arcano es un proyecto académico del equipo Mazapanes, de la materia Programación en Ambiente Web de la Universidad del Valle de México. Nació para reunir en un solo lugar información sobre herbolaria y botánica oculta que suele estar dispersa.</p>
+        </section>
+
+        <section class="seccion seccion-compacta articulo" aria-labelledby="titulo-mision">
+            <h2 id="titulo-mision">Nuestra misión</h2>
+            <p>Ofrecer información clara y organizada sobre las plantas, su simbolismo y sus usos tradicionales, siempre acompañada de sus precauciones.</p>
+        </section>
+
+        <section class="seccion seccion-compacta articulo" aria-labelledby="titulo-vision">
+            <h2 id="titulo-vision">Nuestra visión</h2>
+            <p>Ser un espacio donde principiantes y practicantes puedan explorar la tradición herbal con curiosidad y responsabilidad.</p>
+        </section>
+
+        <!-- VALORES -->
+        <section class="seccion seccion-compacta articulo" aria-labelledby="titulo-guia">
+            <h2 id="titulo-guia">Lo que nos guía</h2>
+            <ul>
+                <li><strong>Claridad:</strong> explicamos cada tema con palabras sencillas.</li>
+                <li><strong>Seguridad:</strong> cada planta y cada receta incluye su precaución.</li>
+                <li><strong>Respeto:</strong> valoramos las tradiciones de donde provienen estos saberes.</li>
+            </ul>
+        </section>
+
+        <!-- AVISO: información complementaria (aside) -->
+        <aside class="seccion seccion-compacta articulo" aria-label="Aviso">
+            <div class="aviso">
+                <span class="glifo" aria-hidden="true">⚠︎</span>
+                <p>Este sitio es un proyecto escolar. La tienda es simulada y el contenido no sustituye la consulta con un profesional de la salud.</p>
+            </div>
+        </aside>
+
+        <!-- BOTÓN final: lleva al catálogo de plantas -->
+        <div class="seccion seccion-compacta acciones">
+            <a href="plantas.html" class="boton">Explora el herbario</a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: marca, mapa del sitio, redes y contacto -->
+    <footer class="pie">
+        <div class="pie-rejilla">
+            <div>
+                <p class="pie-marca">Herbario Arcano</p>
+                <p>Herbolaria, símbolos y botánica oculta con fuentes verificadas y precauciones claras.</p>
+            </div>
+
+            <nav aria-label="Mapa del sitio">
+                <h2>Explora</h2>
+                <ul>
+                    <li><a href="plantas.html">Catálogo de plantas</a></li>
+                    <li><a href="simbolos.html">Símbolos</a></li>
+                    <li><a href="recetas.html">Recetas herbales</a></li>
+                    <li><a href="articulos.html">Artículos verificados</a></li>
+                    <li><a href="glosario.html">Glosario</a></li>
+                    <li><a href="canasta.html">Mi canasta</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.instagram.com/herbarioarcano.mx" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Herbario Arcano (se abre en otra pestaña)">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/share/1WJfG2e3rF/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Herbario Arcano (se abre en otra pestaña)">Facebook</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <a href="mailto:hola@herbarioarcano.com">hola@herbarioarcano.com</a>
+                </address>
+            </section>
+        </div>
+
+        <div class="pie-legal">
+            <p>&copy; <time datetime="2026">2026</time> Herbario Arcano. Contenido informativo: no sustituye la consulta con un profesional de la salud.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
