@@ -1360,12 +1360,31 @@ body::after {
     color: var(--texto-suave);
 }
 
-.articulo .fuentes h3 {
+/* h3 en los artículos; h2 en Plantas y Recetas */
+.articulo .fuentes h3,
+.fuentes h2 {
     margin-top: 0;
     font-family: var(--fuente-texto);
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--salvia);
+}
+
+/* Fuera de los artículos: mismo ancho de lectura y misma lista */
+.fuentes {
+    max-width: var(--lectura);
+}
+
+.fuentes ul {
+    padding-left: 1.2rem;
+}
+
+.fuentes li {
+    margin-bottom: 0.4rem;
+}
+
+.fuentes a {
+    overflow-wrap: anywhere; /* las direcciones largas no se salen en celular */
 }
 
 /* Cita destacada */

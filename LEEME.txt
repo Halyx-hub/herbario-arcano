@@ -26,9 +26,9 @@ herbario-arcano/
 |   `-- styles.css        Hoja de estilos única para todo el sitio
 |
 |-- pages/
-|   |-- plantas.html      Catálogo de plantas por intención
+|   |-- plantas.html      Catálogo de plantas por intención, con fuentes
 |   |-- simbolos.html     Símbolos planetarios, elementales y alquímicos
-|   |-- recetas.html      Recetas herbales paso a paso
+|   |-- recetas.html      Recetas herbales paso a paso, con fuentes
 |   |-- articulos.html    Artículos con fuentes
 |   |-- glosario.html     Glosario de términos (A-Z)
 |   |-- canasta.html      Mi canasta: productos, datos de entrega y pedido
